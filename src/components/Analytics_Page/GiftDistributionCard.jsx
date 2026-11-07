@@ -982,21 +982,17 @@ export default function GiftDistributionCard({
                                                 {/* Baris Utama */}
                                                 <div className="flex justify-between w-full items-center gap-2">
                                                     <div className="flex items-center gap-2.5 min-w-0">
-                                                        <div className={`w-9 h-9 rounded-lg border flex items-center justify-center p-1 shrink-0 transition ${isExpanded ? 'bg-amber-500/10 border-amber-500/30' : 'bg-zinc-800/80 border-zinc-700/40'
-                                                            }`}>
                                                             {isValidImageUrl(gift.giftIconUrl) ? (
                                                                 <img
                                                                     src={gift.giftIconUrl}
                                                                     alt={gift.giftName}
-                                                                    className="w-full h-full object-contain"
+                                                                    className="w-9 h-9 scale-110"
                                                                 />
                                                             ) : (
                                                                 <span className="text-sm">🎁</span>
                                                             )}
-                                                        </div>
                                                         <div className="min-w-0">
-                                                            <p className={`text-xs font-semibold truncate transition ${isExpanded ? 'text-amber-200' : 'text-zinc-200'
-                                                                }`}>
+                                                            <p className={`text-xs font-semibold truncate transition ${isExpanded ? 'text-amber-200' : 'text-zinc-200'}`}>
                                                                 {gift.giftName}
                                                             </p>
                                                             <span className="text-[11px] text-zinc-500">
