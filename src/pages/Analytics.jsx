@@ -27,7 +27,10 @@ export default function Analytics() {
                     return {
                         startDate: new Date(parsed.startDate),
                         endDate: parsed.endDate ? new Date(parsed.endDate) : null,
-                        isRange: parsed.isRange
+                        isRange: parsed.isRange,
+                        hasCustomTime: Boolean(parsed.hasCustomTime),
+                        startTime: parsed.startTime || null,
+                        endTime: parsed.endTime || null
                     };
                 }
             } catch {console.warn('JANGAN UBAH2 SESSIONSTORAGE!!!')}
@@ -38,7 +41,10 @@ export default function Analytics() {
         return {
             startDate: startDate,
             endDate: null,
-            isRange: false
+            isRange: false,
+            hasCustomTime: false,
+            startTime: null,
+            endTime: null
         };
     });
 
@@ -56,7 +62,10 @@ export default function Analytics() {
         sessionStorage.setItem('analytics_dateRange', JSON.stringify({
             startDate: dateRange.startDate,
             endDate: dateRange.endDate ? dateRange.endDate : null,
-            isRange: dateRange.isRange
+            isRange: dateRange.isRange,
+            hasCustomTime: Boolean(dateRange.hasCustomTime),
+            startTime: dateRange.startTime || null,
+            endTime: dateRange.endTime || null
         }));
     }, [dateRange]);
 
@@ -66,6 +75,22 @@ export default function Analytics() {
 
     const { start: activeStart, end: activeEnd } = useMemo(() => {
         const start = new Date(dateRange.startDate)
+
+        if (dateRange.hasCustomTime && dateRange.startTime && dateRange.endTime) {
+            const [sH, sM] = dateRange.startTime.split(':').map(Number);
+            const [eH, eM] = dateRange.endTime.split(':').map(Number);
+
+            const customStart = new Date(dateRange.startDate);
+            customStart.setHours(sH, sM, 0, 0);
+
+            const customEnd = new Date(dateRange.startDate);
+            customEnd.setHours(eH, eM, 59, 999);
+
+            return {
+                start: customStart.toISOString(),
+                end: customEnd.toISOString()
+            };
+        }
 
         if (dateRange.isRange && dateRange.endDate) {
             const end = new Date(dateRange.endDate);
@@ -111,7 +136,10 @@ export default function Analytics() {
                 return {
                     startDate: start,
                     endDate: end,
-                    isRange: true
+                    isRange: true,
+                    hasCustomTime: false,
+                    startTime: null,
+                    endTime: null
                 };
             }
 
@@ -119,7 +147,10 @@ export default function Analytics() {
             return {
                 startDate: start,
                 endDate: null,
-                isRange: false
+                isRange: false,
+                hasCustomTime: prev.hasCustomTime,
+                startTime: prev.startTime,
+                endTime: prev.endTime
             };
         });
     };
@@ -148,7 +179,10 @@ export default function Analytics() {
                 return {
                     startDate: start,
                     endDate: end,
-                    isRange: true
+                    isRange: true,
+                    hasCustomTime: false,
+                    startTime: null,
+                    endTime: null
                 };
             }
 
@@ -158,7 +192,10 @@ export default function Analytics() {
             return {
                 startDate: start,
                 endDate: null,
-                isRange: false
+                isRange: false,
+                hasCustomTime: prev.hasCustomTime,
+                startTime: prev.startTime,
+                endTime: prev.endTime
             };
         });
     };
@@ -166,7 +203,14 @@ export default function Analytics() {
     const handleGoToday = () => {
         const today = new Date()
         today.setHours(0, 0, 0, 0)
-        setDateRange({ startDate: today, endDate: null, isRange: false });
+        setDateRange(prev => ({
+            startDate: today,
+            endDate: null,
+            isRange: false,
+            hasCustomTime: prev.hasCustomTime,
+            startTime: prev.startTime,
+            endTime: prev.endTime
+        }));
     };
 
     const formattedDateLabel = useMemo(() => {
@@ -174,6 +218,22 @@ export default function Analytics() {
             day: 'numeric',
             month: 'short'
         });
+
+        if (dateRange.hasCustomTime && dateRange.startTime && dateRange.endTime) {
+            const curr = new Date(dateRange.startDate);
+            const isCurrentToday = curr.toDateString() === new Date().toDateString();
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            const isYesterday = curr.toDateString() === yesterday.toDateString();
+
+            const dateStr = curr.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'short'
+            });
+
+            const dayPrefix = isCurrentToday ? 'Hari Ini' : isYesterday ? 'Kemarin' : dateStr;
+            return `${dayPrefix} (${dateRange.startTime} - ${dateRange.endTime})`;
+        }
 
         if (dateRange.isRange && dateRange.endDate) {
             const startStr = fmt(new Date(dateRange.startDate));
@@ -919,6 +979,9 @@ export default function Analytics() {
                 initialStartDate={dateRange.startDate}
                 initialEndDate={dateRange.endDate}
                 initialIsRange={dateRange.isRange}
+                initialHasCustomTime={dateRange.hasCustomTime}
+                initialStartTime={dateRange.startTime}
+                initialEndTime={dateRange.endTime}
                 onApply={(result) => {
                     setDateRange(result);
                 }}
