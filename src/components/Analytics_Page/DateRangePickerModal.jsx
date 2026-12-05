@@ -554,7 +554,7 @@ export default function DateRangePickerModal({
                                 ⚠️ Jam mulai ({String(startHour).padStart(2, '0')}:{String(startMinute).padStart(2, '0')}) tidak boleh melebihi jam selesai ({String(endHour).padStart(2, '0')}:{String(endMinute).padStart(2, '0')})
                             </div>
                         ) : (
-                            <p className="text-[11px] text-zinc-500 text-center">
+                            <p className="text-[11px] h-[34.5px] text-zinc-500 text-center">
                                 💡 Putar roda mouse ke atas/bawah pada angka atau klik panah untuk mengganti angka satu per satu
                             </p>
                         )}
