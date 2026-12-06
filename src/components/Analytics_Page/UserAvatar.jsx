@@ -3,7 +3,7 @@ import { useState } from 'react';
 export function UserAvatar({
     user,
     sizeClass = 'w-9 h-9 text-xs',
-    borderClass = 'border-zinc-800'
+    borderClass
 }) {
     const [imgFailed, setImgFailed] = useState(false);
     const initial = (user?.userName || '?').charAt(0).toUpperCase();
@@ -14,7 +14,7 @@ export function UserAvatar({
                 src={user.userAvatar}
                 alt={user.userName || 'User'}
                 onError={() => setImgFailed(true)}
-                className={`${sizeClass} rounded-full object-cover border ${borderClass} shrink-0 bg-zinc-800`}
+                className={`${sizeClass} rounded-full object-cover ${borderClass} shrink-0 bg-zinc-800`}
                 loading="lazy"
             />
         );
@@ -33,7 +33,7 @@ export function UserAvatar({
 
     return (
         <div
-            className={`${sizeClass} rounded-full bg-linear-to-br ${colorClass} border ${borderClass} flex items-center justify-center font-bold text-white shrink-0 shadow-inner`}
+            className={`${sizeClass} rounded-full bg-linear-to-br ${colorClass} ${borderClass} flex items-center justify-center font-bold text-white shrink-0 shadow-inner`}
         >
             {initial}
         </div>

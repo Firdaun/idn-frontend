@@ -368,7 +368,8 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                 <div>
                     <div className="flex items-center gap-2">
                         <h3 className="text-sm sm:text-base font-semibold text-zinc-100 flex items-center gap-2">
-                            <span>☁️ 50 Kata Terpopuler</span>
+                            <span className='h-5 w-5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><path d="M80,128a80,80,0,1,1,80,80H72A56,56,0,1,1,85.92,97.74" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>
+                            50 Kata Terpopuler
                         </h3>
                         <span className="text-xs text-zinc-400">
                             ({filteredWords.length} kata {streamerName ? `• ${streamerName}` : ''})
@@ -401,36 +402,40 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                     <div className="flex p-0.5 w-full min-[540px]:w-[55%] md:w-64.75 lg:w-full xl:w-100 rounded-lg bg-zinc-900 border border-zinc-800">
                         <button
                             onClick={() => setViewMode('cloud')}
-                            className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer flex justify-center w-full gap-1 ${viewMode === 'cloud'
+                            className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer flex justify-center items-center w-full gap-1 ${viewMode === 'cloud'
                                 ? 'bg-zinc-800 text-white shadow-sm'
                                 : 'text-zinc-400 hover:text-zinc-200'
                                 }`}
                         >
-                            <span>🌐 Awan Kata 3D</span>
+                            <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="128" r="96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M168,128c0,64-40,96-40,96s-40-32-40-96,40-96,40-96S168,64,168,128Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="37.46" y1="96" x2="218.54" y2="96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="37.46" y1="160" x2="218.54" y2="160" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>
+                            Awan Kata 3D
                         </button>
                         <button
                             onClick={() => { setViewMode('list'), setIsAutoRotating(false) }}
-                            className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer flex justify-center w-full gap-1 ${viewMode === 'list'
+                            className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer flex justify-center items-center w-full gap-1 ${viewMode === 'list'
                                 ? 'bg-zinc-800 text-white shadow-sm'
                                 : 'text-zinc-400 hover:text-zinc-200'
                                 }`}
                         >
-                            <span>📋 Daftar Peringkat</span>
+                            <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><line x1="96" y1="152" x2="160" y2="152" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="96" y1="120" x2="160" y2="120" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M160,40h40a8,8,0,0,1,8,8V216a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8H96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M88,72V64a40,40,0,0,1,80,0v8Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>
+                            Daftar Peringkat
                         </button>
                         <button
                             onClick={() => { setViewMode('chatters'), setIsAutoRotating(false) }}
-                            className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer flex justify-center w-full gap-1 ${viewMode === 'chatters'
+                            className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer flex justify-center items-center w-full gap-1 ${viewMode === 'chatters'
                                 ? 'bg-zinc-800 text-white shadow-sm'
                                 : 'text-zinc-400 hover:text-zinc-200'
                                 }`}
                         >
-                            <span>🏆 chatters teratas</span>
+                            <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><line x1="96" y1="224" x2="160" y2="224" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="128" y1="184" x2="128" y2="224" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M58,128H48A32,32,0,0,1,16,96V80a8,8,0,0,1,8-8H56" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M198,128h10a32,32,0,0,0,32-32V80a8,8,0,0,0-8-8H200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M56,48H200v63.1c0,39.7-31.75,72.6-71.45,72.9A72,72,0,0,1,56,112Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>
+                            chatters teratas
                         </button>
                     </div>
                 </div>
             </div>
 
-            <div className="gap-2.5 p-2.5 rounded-xl bg-zinc-900/60 border border-zinc-800/70 text-xs">
+            {viewMode !== 'chatters' && (
+                <div className="gap-2.5 p-2.5 rounded-xl bg-zinc-900/60 border border-zinc-800/70 text-xs">
                 <div className="flex w-full items-stretch min-[540px]:items-center justify-between md:flex-wrap gap-2">
                     <div className='flex flex-col flex-1 justify-evenly'>
                         <div className="flex items-center justify-evenly px-2.5 py-1 w-30 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-300 font-medium">
@@ -444,11 +449,15 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                         <div className="flex w-[40%] min-[540px]:w-[90%] md:w-[70%] items-center justify-end flex-wrap gap-1.5">
                             {topThree.map((item, idx) => {
                                 const rankStyles = [
-                                    'border-amber-500/40 bg-amber-500/10 text-amber-300',
-                                    'border-sky-500/40 bg-sky-500/10 text-sky-300',
-                                    'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                                    'border-amber-500/40 bg-amber-500/10 text-amber-500',
+                                    'border-slate-400/40 bg-slate-400/10 text-slate-400',
+                                    'border-orange-700/40 bg-orange-700/10 text-orange-700'
                                 ];
-                                const medals = ['🥇', '🥈', '🥉'];
+                                const medals = [
+                                    <svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg>,
+                                    <svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg>,
+                                    <svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg>
+                                ];
                                 return (
                                     <div
                                         key={item.text}
@@ -464,6 +473,7 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                     )}
                 </div>
             </div>
+            )}
 
             <div
                 id="wordcloud-taglist"
@@ -499,7 +509,7 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                 <div
                     key="wordcloud-view"
                     ref={containerRef}
-                    className="relative w-full flex-1 min-h-105 rounded-xl bg-linear-to-b from-zinc-900/50 via-zinc-950/80 to-zinc-950 border border-zinc-800/60 overflow-hidden flex flex-col select-none"
+                    className="relative w-full flex-1 min-h-105 md:min-h-118 rounded-xl bg-linear-to-b from-zinc-900/50 via-zinc-950/80 to-zinc-950 border border-zinc-800/60 overflow-hidden flex flex-col select-none"
                 >
                     {filteredWords.length === 0 ? (
                         <div className="py-16 text-center text-zinc-500 text-xs m-auto">
@@ -594,7 +604,7 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
             {viewMode === 'list' && (
                 <div
                     key="list-view"
-                    className="relative w-full flex-1 min-h-105 rounded-xl border border-zinc-800/60 bg-zinc-950/30 overflow-hidden"
+                    className="relative w-full flex-1 min-h-105 md:min-h-118 rounded-xl border border-zinc-800/60 bg-zinc-950/30 overflow-hidden"
                 >
                     <div
                         ref={tableContainerRef}
@@ -629,9 +639,9 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                         const relativePct = maxVal > 0 ? (item.value / maxVal) * 100 : 0;
 
                                         let rankBadge = <span className="text-zinc-400 font-semibold text-xs">#{rank}</span>;
-                                        if (rank === 1) rankBadge = <span className="text-base">🥇</span>;
-                                        else if (rank === 2) rankBadge = <span className="text-base">🥈</span>;
-                                        else if (rank === 3) rankBadge = <span className="text-base">🥉</span>;
+                                        if (rank === 1) rankBadge = <span className="inline-flex text-amber-500"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
+                                        else if (rank === 2) rankBadge = <span className="inline-flex text-zinc-400"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
+                                        else if (rank === 3) rankBadge = <span className="inline-flex text-orange-700"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
 
                                         return (
                                             <tr
@@ -648,10 +658,10 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                                     <div className="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
                                                         <div
                                                             style={{ width: `${relativePct}%` }}
-                                                            className={`h-full rounded-full ${rank === 1 ? 'bg-amber-400' :
-                                                                rank === 2 ? 'bg-sky-400' :
-                                                                    rank === 3 ? 'bg-emerald-400' :
-                                                                        'bg-indigo-400'
+                                                            className={`h-full rounded-full ${rank === 1 ? 'bg-amber-500' :
+                                                                rank === 2 ? 'bg-slate-400' :
+                                                                    rank === 3 ? 'bg-orange-700' :
+                                                                        'bg-slate-500'
                                                                 }`}
                                                         />
                                                     </div>
@@ -684,65 +694,65 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
             {viewMode === 'chatters' && (
                 <div
                     key="chatters-view"
-                    className="flex flex-col gap-3 flex-1 min-h-0"
+                    className="flex flex-col gap-3 flex-1 min-h-133"
                 >
                     <div
                         className="bg-zinc-950/40 border border-zinc-800/40 rounded-xl p-4 sm:p-5"
                     >
                         <h4 className="text-xs uppercase tracking-wider text-zinc-400 font-semibold text-center mb-4 flex items-center justify-center gap-1.5">
-                            <span>👑</span>
+                            <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>
                             <span>Top 3 Pengirim Chat</span>
                         </h4>
 
                         <div className="grid grid-cols-3 gap-2 sm:gap-4 items-end max-w-lg mx-auto pt-2">
                             {/* Rank 2 (Silver) */}
                             {top2Chatter ? (
-                                <div className="flex flex-col items-center text-center p-3 rounded-xl bg-zinc-900/60 border border-zinc-700/60 shadow-lg relative group">
-                                    <div className="absolute -top-3 px-2 py-0.5 rounded-full bg-zinc-800 border border-zinc-600 text-[11px] font-bold text-zinc-200 flex items-center gap-1 shadow">
-                                        <span>🥈</span> #2
+                                <div className="flex flex-col items-center text-center p-3 rounded-xl bg-linear-to-b from-slate-400/15 border border-slate-400/40 shadow-slate-400/10 shadow-xl relative group">
+                                    <div className="absolute -top-3 px-2 py-0.5 rounded-full bg-slate-400 text-black text-[11px] font-bold flex items-center gap-1">
+                                        <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span> #2
                                     </div>
                                     <div className="mt-1">
-                                        <UserAvatar user={top2Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="border-zinc-400 shadow-zinc-400/20 shadow-md" />
+                                        <UserAvatar user={top2Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-slate-400/30 shadow-lg ring-2 ring-slate-400/30" />
                                     </div>
                                     <span className="font-semibold text-xs sm:text-sm text-zinc-100 mt-2 truncate max-w-full" title={top2Chatter.userName}>
                                         {top2Chatter.userName}
                                     </span>
-                                    <span className="text-xs sm:text-sm text-zinc-300 font-bold mt-0.5">
+                                    <span className="text-xs sm:text-sm text-slate-400 font-bold mt-0.5">
                                         {Number(top2Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-zinc-400">pesan</span>
                                     </span>
                                 </div>
                             ) : <div />}
 
                             {/* Rank 1 (Gold - Taller) */}
-                            <div className="flex flex-col items-center text-center p-3.5 sm:p-4 rounded-xl bg-linear-to-b from-amber-500/15 via-zinc-900/80 to-zinc-900 border border-amber-500/40 shadow-amber-500/10 shadow-xl relative -translate-y-2 group">
-                                <div className="absolute -top-3.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-zinc-950 text-[11px] font-extrabold flex items-center gap-1 shadow-lg">
-                                    <span>👑</span> #1
+                            <div className="flex flex-col items-center text-center p-3.5 sm:p-4 rounded-xl bg-linear-to-b from-amber-500/15 border border-amber-500/40 shadow-amber-500/10 shadow-xl relative -translate-y-2 group">
+                                <div className="absolute -top-3.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-black text-[11px] font-extrabold flex items-center gap-1">
+                                    <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span> #1
                                 </div>
                                 <div className="mt-1 relative">
-                                    <UserAvatar user={top1Chatter} sizeClass="w-14 h-14 sm:w-16 sm:h-16 text-base" borderClass="border-amber-400 shadow-amber-400/30 shadow-lg ring-2 ring-amber-400/30" />
+                                    <UserAvatar user={top1Chatter} sizeClass="w-14 h-14 sm:w-16 sm:h-16 text-base" borderClass="shadow-amber-500/30 shadow-lg ring-2 ring-amber-500/30" />
                                 </div>
-                                <span className="font-bold text-xs sm:text-sm text-amber-200 mt-2 truncate max-w-full" title={top1Chatter.userName}>
+                                <span className="font-bold text-xs sm:text-sm text-zinc-100 mt-2 truncate max-w-full" title={top1Chatter.userName}>
                                     {top1Chatter.userName}
                                 </span>
-                                <span className="text-xs sm:text-sm text-amber-400 font-extrabold mt-0.5">
-                                    {Number(top1Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-zinc-400">pesan</span>
+                                <span className="text-xs sm:text-sm text-amber-500 font-extrabold mt-0.5">
+                                    {Number(top1Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-amber-500">pesan</span>
                                 </span>
                             </div>
 
                             {/* Rank 3 (Bronze) */}
                             {top3Chatter ? (
-                                <div className="flex flex-col items-center text-center p-3 rounded-xl bg-zinc-900/60 border border-amber-800/40 shadow-lg relative group">
-                                    <div className="absolute -top-3 px-2 py-0.5 rounded-full bg-zinc-800 border border-amber-800/60 text-[11px] font-bold text-amber-300 flex items-center gap-1 shadow">
-                                        <span>🥉</span> #3
+                                <div className="flex flex-col items-center text-center p-3 rounded-xl bg-linear-to-b from-orange-700/15 border border-orange-700/40 shadow-orange-700/10 shadow-xl relative group">
+                                    <div className="absolute -top-3 px-2 py-0.5 rounded-full bg-orange-700 text-black text-[11px] font-bold flex items-center gap-1">
+                                        <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span> #3
                                     </div>
                                     <div className="mt-1">
-                                        <UserAvatar user={top3Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="border-amber-700 shadow-amber-700/20 shadow-md" />
+                                        <UserAvatar user={top3Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-orange-700/30 shadow-lg ring-2 ring-orange-700/30" />
                                     </div>
                                     <span className="font-semibold text-xs sm:text-sm text-zinc-100 mt-2 truncate max-w-full" title={top3Chatter.userName}>
                                         {top3Chatter.userName}
                                     </span>
-                                    <span className="text-xs sm:text-sm text-zinc-300 font-bold mt-0.5">
-                                        {Number(top3Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-zinc-400">pesan</span>
+                                    <span className="text-xs sm:text-sm text-orange-700 font-bold mt-0.5">
+                                        {Number(top3Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-orange-700">pesan</span>
                                     </span>
                                 </div>
                             ) : <div />}
@@ -785,9 +795,9 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                             const relativePct = maxChatCount > 0 ? (Number(chatter.count) / maxChatCount) * 100 : 0;
 
                                             let rankBadge = <span className="text-zinc-400 font-semibold text-xs">#{originalRank}</span>;
-                                            if (originalRank === 1) rankBadge = <span className="text-sm">🥇</span>;
-                                            else if (originalRank === 2) rankBadge = <span className="text-sm">🥈</span>;
-                                            else if (originalRank === 3) rankBadge = <span className="text-sm">🥉</span>;
+                                            if (originalRank === 1) rankBadge = <span className="inline-flex text-amber-500"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
+                                            else if (originalRank === 2) rankBadge = <span className="inline-flex text-zinc-400"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
+                                            else if (originalRank === 3) rankBadge = <span className="inline-flex text-orange-700"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
 
                                             return (
                                                 <tr
@@ -819,10 +829,10 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                                         <div className="w-full bg-zinc-800/80 h-2 rounded-full overflow-hidden">
                                                             <div
                                                                 style={{ width: `${relativePct}%` }}
-                                                                className={`h-full rounded-full transition-all duration-500 ${originalRank === 1 ? 'bg-amber-400' :
-                                                                    originalRank === 2 ? 'bg-zinc-300' :
-                                                                        originalRank === 3 ? 'bg-amber-600' :
-                                                                            'bg-indigo-400'
+                                                                className={`h-full rounded-full transition-all duration-500 ${originalRank === 1 ? 'bg-amber-500' :
+                                                                    originalRank === 2 ? 'bg-slate-400' :
+                                                                        originalRank === 3 ? 'bg-orange-700' :
+                                                                            'bg-slate-500'
                                                                     }`}
                                                             />
                                                         </div>

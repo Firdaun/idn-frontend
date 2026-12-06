@@ -231,7 +231,7 @@ export default function GiftDistributionCard({
     return (
         <div className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-4 sm:p-5 lg:p-6 space-y-6">
             {/* Header Bagian */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800/60 pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800/60 pb-3">
                 <div className="flex items-center gap-2.5">
                     <span className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-lg flex items-center justify-center">
                         🎁
