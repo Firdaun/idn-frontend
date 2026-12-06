@@ -100,12 +100,12 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
     }, [wordCloud]);
 
     const getWordColor = (idx) => {
-        if (idx === 0) return '#fbbf24';
-        if (idx === 1) return '#38bdf8';
-        if (idx === 2) return '#34d399';
-        if (idx < 10) return '#a78bfa';
-        if (idx < 25) return '#e2e8f0';
-        return '#94a3b8';
+        if (idx === 0) return '#FBBF24';
+        if (idx === 1) return '#60A5FA';
+        if (idx === 2) return '#C084FC';
+        if (idx < 10) return '#22D3EE';
+        if (idx < 25) return '#2DD4BF';
+        return '#E2E8F0';
     };
 
     useEffect(() => {
@@ -461,7 +461,8 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                 return (
                                     <div
                                         key={item.text}
-                                        className={`flex items-center gap-1.5 px-2 py-0.5 rounded-lg border text-xs ${rankStyles[idx] || 'border-zinc-700 bg-zinc-800 text-zinc-300'}`}
+                                        style={{ borderColor: `${getWordColor(idx)}66`, backgroundColor: `${getWordColor(idx)}1A`, color: `${getWordColor(idx)}` }}
+                                        className='flex items-center gap-1.5 px-2 py-0.5 rounded-lg border text-xs'
                                     >
                                         <span>{medals[idx]}</span>
                                         <span className="font-semibold text-zinc-100">"{item.text}"</span>
@@ -638,17 +639,17 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                         const rank = idx + 1;
                                         const relativePct = maxVal > 0 ? (item.value / maxVal) * 100 : 0;
 
-                                        let rankBadge = <span className="text-zinc-400 font-semibold text-xs">#{rank}</span>;
-                                        if (rank === 1) rankBadge = <span className="inline-flex text-amber-500"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
-                                        else if (rank === 2) rankBadge = <span className="inline-flex text-zinc-400"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
-                                        else if (rank === 3) rankBadge = <span className="inline-flex text-orange-700"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
+                                        let rankBadge = <span className="font-semibold text-xs">#{rank}</span>;
+                                        if (rank === 1) rankBadge = <span className="inline-flex"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
+                                        else if (rank === 2) rankBadge = <span className="inline-flex"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
+                                        else if (rank === 3) rankBadge = <span className="inline-flex"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
 
                                         return (
                                             <tr
                                                 key={item.text}
                                                 className="hover:bg-zinc-800/40 transition"
                                             >
-                                                <td className="py-2 px-3 text-center">{rankBadge}</td>
+                                                <td style={{ color: getWordColor(idx)}} className="py-2 px-3 text-center">{rankBadge}</td>
                                                 <td className="py-2 px-3 truncate">
                                                     <span className={`text-xs sm:text-sm font-medium ${rank <= 3 ? 'text-zinc-100 font-semibold' : 'text-zinc-300'}`}>
                                                         {item.text}
@@ -657,12 +658,8 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                                 <td className="py-2 px-3">
                                                     <div className="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
                                                         <div
-                                                            style={{ width: `${relativePct}%` }}
-                                                            className={`h-full rounded-full ${rank === 1 ? 'bg-amber-500' :
-                                                                rank === 2 ? 'bg-slate-400' :
-                                                                    rank === 3 ? 'bg-orange-700' :
-                                                                        'bg-slate-500'
-                                                                }`}
+                                                            style={{ width: `${relativePct}%`, backgroundColor: getWordColor(idx) }}
+                                                            className='h-full rounded-full'
                                                         />
                                                     </div>
                                                 </td>
@@ -707,52 +704,52 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                         <div className="grid grid-cols-3 gap-2 sm:gap-4 items-end max-w-lg mx-auto pt-2">
                             {/* Rank 2 (Silver) */}
                             {top2Chatter ? (
-                                <div className="flex flex-col items-center text-center p-3 rounded-xl bg-linear-to-b from-slate-400/15 border border-slate-400/40 shadow-slate-400/10 shadow-xl relative group">
-                                    <div className="absolute -top-3 px-2 py-0.5 rounded-full bg-slate-400 text-black text-[11px] font-bold flex items-center gap-1">
+                                <div className="flex flex-col items-center text-center p-3 rounded-xl bg-linear-to-b from-blue-400/15 border border-blue-400/40 shadow-blue-400/10 shadow-xl relative group cursor-default hover:shadow-blue-400/15 duration-300">
+                                    <div className="absolute -top-3 px-2 py-0.5 rounded-full bg-blue-400 text-black text-[11px] font-bold flex items-center gap-1">
                                         <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span> #2
                                     </div>
                                     <div className="mt-1">
-                                        <UserAvatar user={top2Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-slate-400/30 shadow-lg ring-2 ring-slate-400/30" />
+                                        <UserAvatar user={top2Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-blue-400/30 shadow-lg ring-2 ring-blue-400/30" />
                                     </div>
-                                    <span className="font-semibold text-xs sm:text-sm text-zinc-100 mt-2 truncate max-w-full" title={top2Chatter.userName}>
+                                    <span className="font-semibold text-xs sm:text-sm text-blue-100 mt-2 truncate max-w-full" title={top2Chatter.userName}>
                                         {top2Chatter.userName}
                                     </span>
-                                    <span className="text-xs sm:text-sm text-slate-400 font-bold mt-0.5">
-                                        {Number(top2Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-zinc-400">pesan</span>
+                                    <span className="text-xs sm:text-sm text-blue-400 font-bold mt-0.5">
+                                        {Number(top2Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-blue-400">pesan</span>
                                     </span>
                                 </div>
                             ) : <div />}
 
                             {/* Rank 1 (Gold - Taller) */}
-                            <div className="flex flex-col items-center text-center p-3.5 sm:p-4 rounded-xl bg-linear-to-b from-amber-500/15 border border-amber-500/40 shadow-amber-500/10 shadow-xl relative -translate-y-2 group">
-                                <div className="absolute -top-3.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-black text-[11px] font-extrabold flex items-center gap-1">
+                            <div className="flex flex-col items-center text-center p-3.5 sm:p-4 rounded-xl bg-linear-to-b from-amber-400/15 border border-amber-400/40 shadow-amber-400/10 shadow-xl relative -translate-y-2 group cursor-default hover:shadow-amber-400/15 duration-300">
+                                <div className="absolute -top-3.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-black text-[11px] font-extrabold flex items-center gap-1">
                                     <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span> #1
                                 </div>
                                 <div className="mt-1 relative">
-                                    <UserAvatar user={top1Chatter} sizeClass="w-14 h-14 sm:w-16 sm:h-16 text-base" borderClass="shadow-amber-500/30 shadow-lg ring-2 ring-amber-500/30" />
+                                    <UserAvatar user={top1Chatter} sizeClass="w-14 h-14 sm:w-16 sm:h-16 text-base" borderClass="shadow-amber-400/30 shadow-lg ring-2 ring-amber-400/30" />
                                 </div>
-                                <span className="font-bold text-xs sm:text-sm text-zinc-100 mt-2 truncate max-w-full" title={top1Chatter.userName}>
+                                <span className="font-bold text-xs sm:text-sm text-amber-100 mt-2 truncate max-w-full" title={top1Chatter.userName}>
                                     {top1Chatter.userName}
                                 </span>
-                                <span className="text-xs sm:text-sm text-amber-500 font-extrabold mt-0.5">
-                                    {Number(top1Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-amber-500">pesan</span>
+                                <span className="text-xs sm:text-sm text-amber-400 font-extrabold mt-0.5">
+                                    {Number(top1Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-amber-400">pesan</span>
                                 </span>
                             </div>
 
                             {/* Rank 3 (Bronze) */}
                             {top3Chatter ? (
-                                <div className="flex flex-col items-center text-center p-3 rounded-xl bg-linear-to-b from-orange-700/15 border border-orange-700/40 shadow-orange-700/10 shadow-xl relative group">
-                                    <div className="absolute -top-3 px-2 py-0.5 rounded-full bg-orange-700 text-black text-[11px] font-bold flex items-center gap-1">
+                                <div className="flex flex-col items-center text-center p-3 rounded-xl bg-linear-to-b from-purple-400/15 border border-purple-400/40 shadow-purple-400/10 shadow-xl relative group cursor-default hover:shadow-purple-400/15 duration-300">
+                                    <div className="absolute -top-3 px-2 py-0.5 rounded-full bg-purple-400 text-black text-[11px] font-bold flex items-center gap-1">
                                         <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span> #3
                                     </div>
                                     <div className="mt-1">
-                                        <UserAvatar user={top3Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-orange-700/30 shadow-lg ring-2 ring-orange-700/30" />
+                                        <UserAvatar user={top3Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-purple-400/30 shadow-lg ring-2 ring-purple-400/30" />
                                     </div>
-                                    <span className="font-semibold text-xs sm:text-sm text-zinc-100 mt-2 truncate max-w-full" title={top3Chatter.userName}>
+                                    <span className="font-semibold text-xs sm:text-sm text-purple-100 mt-2 truncate max-w-full" title={top3Chatter.userName}>
                                         {top3Chatter.userName}
                                     </span>
-                                    <span className="text-xs sm:text-sm text-orange-700 font-bold mt-0.5">
-                                        {Number(top3Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-orange-700">pesan</span>
+                                    <span className="text-xs sm:text-sm text-purple-400 font-bold mt-0.5">
+                                        {Number(top3Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-purple-400">pesan</span>
                                     </span>
                                 </div>
                             ) : <div />}
@@ -794,10 +791,10 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                             const originalRank = originalIndex !== -1 ? originalIndex + 1 : (idx + 1);
                                             const relativePct = maxChatCount > 0 ? (Number(chatter.count) / maxChatCount) * 100 : 0;
 
-                                            let rankBadge = <span className="text-zinc-400 font-semibold text-xs">#{originalRank}</span>;
-                                            if (originalRank === 1) rankBadge = <span className="inline-flex text-amber-500"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
-                                            else if (originalRank === 2) rankBadge = <span className="inline-flex text-zinc-400"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
-                                            else if (originalRank === 3) rankBadge = <span className="inline-flex text-orange-700"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
+                                            let rankBadge = <span className='font-semibold text-xs'>#{originalRank}</span>;
+                                            if (originalRank === 1) rankBadge = <span className="inline-flex"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
+                                            else if (originalRank === 2) rankBadge = <span className="inline-flex"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
+                                            else if (originalRank === 3) rankBadge = <span className="inline-flex"><svg className='w-4 h-4' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span>;
 
                                             return (
                                                 <tr
@@ -805,7 +802,7 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                                     className="hover:bg-zinc-800/40 transition group"
                                                 >
                                                     {/* Rank */}
-                                                    <td className="py-2 px-2 text-center">{rankBadge}</td>
+                                                    <td style={{ color: getWordColor(originalIndex)}} className="py-2 px-2 text-center">{rankBadge}</td>
 
                                                     {/* User Info */}
                                                     <td className="py-2 px-1.75">
@@ -828,12 +825,8 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                                     <td className="py-2 px-2">
                                                         <div className="w-full bg-zinc-800/80 h-2 rounded-full overflow-hidden">
                                                             <div
-                                                                style={{ width: `${relativePct}%` }}
-                                                                className={`h-full rounded-full transition-all duration-500 ${originalRank === 1 ? 'bg-amber-500' :
-                                                                    originalRank === 2 ? 'bg-slate-400' :
-                                                                        originalRank === 3 ? 'bg-orange-700' :
-                                                                            'bg-slate-500'
-                                                                    }`}
+                                                                style={{ width: `${relativePct}%`, backgroundColor: getWordColor(originalIndex) }}
+                                                                className='h-full rounded-full transition-all duration-500'
                                                             />
                                                         </div>
                                                     </td>
