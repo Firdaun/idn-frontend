@@ -100,13 +100,22 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
     }, [wordCloud]);
 
     const getWordColor = (idx) => {
-        if (idx === 0) return '#FBBF24';
-        if (idx === 1) return '#60A5FA';
-        if (idx === 2) return '#C084FC';
-        if (idx < 10) return '#22D3EE';
-        if (idx < 25) return '#2DD4BF';
-        return '#E2E8F0';
+        if (idx === 0) return '#f59e0b';
+        if (idx === 1) return '#3b82f6';
+        if (idx === 2) return '#a855f7';
+        if (idx < 10) return '#06b6d4';
+        if (idx < 25) return '#14b8a6';
+        return '#e2e8f0';
     };
+
+    const getUserNameColor = (idx) => {
+        if (idx === 0) return '#fde68a';
+        if (idx === 1) return '#bfdbfe';
+        if (idx === 2) return '#e9d5ff';
+        if (idx < 10) return '#a5f3fc';
+        if (idx < 25) return '#99f6e4';
+        return '#e2e8f0';
+    }
 
     useEffect(() => {
         if (viewMode !== 'cloud' || !filteredWords || filteredWords.length === 0) return;
@@ -651,7 +660,7 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                             >
                                                 <td style={{ color: getWordColor(idx)}} className="py-2 px-3 text-center">{rankBadge}</td>
                                                 <td className="py-2 px-3 truncate">
-                                                    <span className={`text-xs sm:text-sm font-medium ${rank <= 3 ? 'text-zinc-100 font-semibold' : 'text-zinc-300'}`}>
+                                                    <span style={{ color: getUserNameColor(idx)} } className='text-xs sm:text-sm font-medium'>
                                                         {item.text}
                                                     </span>
                                                 </td>
@@ -663,8 +672,13 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                                         />
                                                     </div>
                                                 </td>
-                                                <td className="py-2 px-3 text-right font-semibold text-zinc-100 text-xs sm:text-sm">
-                                                    {Number(item.value).toLocaleString()} <span className="text-zinc-500 text-[11px] font-normal">x</span>
+                                                <td style={{ color: getUserNameColor(idx) }} className="py-2 px-3 text-right">
+                                                    <span className="font-bold text-xs sm:text-sm">
+                                                            {Number(item.value).toLocaleString('id-ID')}
+                                                        </span>
+                                                        <span className="text-[11px] font-normal ml-1">
+                                                            pesan
+                                                        </span>
                                                 </td>
                                             </tr>
                                         );
@@ -704,52 +718,52 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                         <div className="grid grid-cols-3 gap-2 sm:gap-4 items-end max-w-lg mx-auto pt-2">
                             {/* Rank 2 (Silver) */}
                             {top2Chatter ? (
-                                <div className="flex flex-col items-center text-center p-3 rounded-xl bg-linear-to-b from-blue-400/15 border border-blue-400/40 shadow-blue-400/10 shadow-xl relative group cursor-default hover:shadow-blue-400/15 duration-300">
-                                    <div className="absolute -top-3 px-2 py-0.5 rounded-full bg-blue-400 text-black text-[11px] font-bold flex items-center gap-1">
+                                <div className="flex flex-col items-center text-center p-3 rounded-xl bg-linear-to-b from-blue-500/15 border border-blue-500/40 shadow-blue-500/10 shadow-xl relative group cursor-default hover:shadow-blue-500/15 duration-300">
+                                    <div className="absolute -top-3 px-2 py-0.5 rounded-full bg-blue-500 text-black text-[11px] font-bold flex items-center gap-1">
                                         <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span> #2
                                     </div>
                                     <div className="mt-1">
-                                        <UserAvatar user={top2Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-blue-400/30 shadow-lg ring-2 ring-blue-400/30" />
+                                        <UserAvatar user={top2Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-blue-500/30 shadow-lg ring-2 ring-blue-500/30" />
                                     </div>
-                                    <span className="font-semibold text-xs sm:text-sm text-blue-100 mt-2 truncate max-w-full" title={top2Chatter.userName}>
+                                    <span className="font-semibold text-xs sm:text-sm text-blue-200 mt-2 truncate max-w-full" title={top2Chatter.userName}>
                                         {top2Chatter.userName}
                                     </span>
-                                    <span className="text-xs sm:text-sm text-blue-400 font-bold mt-0.5">
-                                        {Number(top2Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-blue-400">pesan</span>
+                                    <span className="text-xs sm:text-sm text-blue-500 font-bold mt-0.5">
+                                        {Number(top2Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-blue-500">pesan</span>
                                     </span>
                                 </div>
                             ) : <div />}
 
                             {/* Rank 1 (Gold - Taller) */}
-                            <div className="flex flex-col items-center text-center p-3.5 sm:p-4 rounded-xl bg-linear-to-b from-amber-400/15 border border-amber-400/40 shadow-amber-400/10 shadow-xl relative -translate-y-2 group cursor-default hover:shadow-amber-400/15 duration-300">
-                                <div className="absolute -top-3.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-black text-[11px] font-extrabold flex items-center gap-1">
+                            <div className="flex flex-col items-center text-center p-3.5 sm:p-4 rounded-xl bg-linear-to-b from-amber-500/15 border border-amber-500/40 shadow-amber-500/10 shadow-xl relative -translate-y-2 group cursor-default hover:shadow-amber-500/15 duration-300">
+                                <div className="absolute -top-3.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-black text-[11px] font-extrabold flex items-center gap-1">
                                     <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span> #1
                                 </div>
                                 <div className="mt-1 relative">
-                                    <UserAvatar user={top1Chatter} sizeClass="w-14 h-14 sm:w-16 sm:h-16 text-base" borderClass="shadow-amber-400/30 shadow-lg ring-2 ring-amber-400/30" />
+                                    <UserAvatar user={top1Chatter} sizeClass="w-14 h-14 sm:w-16 sm:h-16 text-base" borderClass="shadow-amber-500/30 shadow-lg ring-2 ring-amber-500/30" />
                                 </div>
-                                <span className="font-bold text-xs sm:text-sm text-amber-100 mt-2 truncate max-w-full" title={top1Chatter.userName}>
+                                <span className="font-bold text-xs sm:text-sm text-amber-200 mt-2 truncate max-w-full" title={top1Chatter.userName}>
                                     {top1Chatter.userName}
                                 </span>
-                                <span className="text-xs sm:text-sm text-amber-400 font-extrabold mt-0.5">
-                                    {Number(top1Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-amber-400">pesan</span>
+                                <span className="text-xs sm:text-sm text-amber-500 font-extrabold mt-0.5">
+                                    {Number(top1Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-amber-500">pesan</span>
                                 </span>
                             </div>
 
                             {/* Rank 3 (Bronze) */}
                             {top3Chatter ? (
-                                <div className="flex flex-col items-center text-center p-3 rounded-xl bg-linear-to-b from-purple-400/15 border border-purple-400/40 shadow-purple-400/10 shadow-xl relative group cursor-default hover:shadow-purple-400/15 duration-300">
-                                    <div className="absolute -top-3 px-2 py-0.5 rounded-full bg-purple-400 text-black text-[11px] font-bold flex items-center gap-1">
+                                <div className="flex flex-col items-center text-center p-3 rounded-xl bg-linear-to-b from-purple-500/15 border border-purple-500/40 shadow-purple-500/10 shadow-xl relative group cursor-default hover:shadow-purple-500/15 duration-300">
+                                    <div className="absolute -top-3 px-2 py-0.5 rounded-full bg-purple-500 text-black text-[11px] font-bold flex items-center gap-1">
                                         <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg></span> #3
                                     </div>
                                     <div className="mt-1">
-                                        <UserAvatar user={top3Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-purple-400/30 shadow-lg ring-2 ring-purple-400/30" />
+                                        <UserAvatar user={top3Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-purple-500/30 shadow-lg ring-2 ring-purple-500/30" />
                                     </div>
-                                    <span className="font-semibold text-xs sm:text-sm text-purple-100 mt-2 truncate max-w-full" title={top3Chatter.userName}>
+                                    <span className="font-semibold text-xs sm:text-sm text-purple-200 mt-2 truncate max-w-full" title={top3Chatter.userName}>
                                         {top3Chatter.userName}
                                     </span>
-                                    <span className="text-xs sm:text-sm text-purple-400 font-bold mt-0.5">
-                                        {Number(top3Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-purple-400">pesan</span>
+                                    <span className="text-xs sm:text-sm text-purple-500 font-bold mt-0.5">
+                                        {Number(top3Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-purple-500">pesan</span>
                                     </span>
                                 </div>
                             ) : <div />}
@@ -809,7 +823,7 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                                         <div className="flex items-center gap-2 min-w-0">
                                                             <UserAvatar user={chatter} sizeClass="w-7 h-7 text-[11px]" />
                                                             <div className="min-w-0">
-                                                                <p className="text-xs sm:text-sm font-semibold text-zinc-100 truncate max-w-40 sm:max-w-xs" title={chatter.userName}>
+                                                                <p style={{ color: getUserNameColor(originalIndex) }} className="text-xs sm:text-sm font-semibold truncate max-w-40 sm:max-w-xs" title={chatter.userName}>
                                                                     {chatter.userName}
                                                                 </p>
                                                                 {chatter.userUuid && (
@@ -832,11 +846,11 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                                     </td>
 
                                                     {/* Count */}
-                                                    <td className="py-2 px-2 text-right">
-                                                        <span className="font-bold text-zinc-100 text-xs sm:text-sm">
+                                                    <td style={{ color: getUserNameColor(idx) }} className="py-2 px-2 text-right">
+                                                        <span className="font-bold text-xs sm:text-sm">
                                                             {Number(chatter.count).toLocaleString('id-ID')}
                                                         </span>
-                                                        <span className="text-zinc-500 text-[11px] font-normal ml-1">
+                                                        <span className="text-[11px] font-normal ml-1">
                                                             pesan
                                                         </span>
                                                     </td>
