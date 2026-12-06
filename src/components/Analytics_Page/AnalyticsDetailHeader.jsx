@@ -54,9 +54,11 @@ export default function AnalyticsDetailHeader({
 
                 <div className="min-w-0">
                     <div className="flex items-center min-[375px]:gap-1.5 flex-wrap">
-                        <h3 className="font-semibold text-base sm:text-lg text-zinc-100 truncate">
-                            {streamerName}
-                        </h3>
+                        {!isSessionTimeLoading && (
+                            <h3 className="font-semibold text-base sm:text-lg text-zinc-100 truncate">
+                                {streamerName}
+                            </h3>
+                        )}
                         <div className="flex space-x-0.5 min-[360px]:space-x-0 min-[360px]:gap-1">
                             {isSessionTimeLoading ? (
                                 <span className="inline-block h-5 w-18 bg-zinc-800/80 rounded-sm lg:rounded-md animate-pulse" />
