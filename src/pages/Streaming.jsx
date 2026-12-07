@@ -150,6 +150,7 @@ export default function Streaming() {
 
     const [comments, setComments] = useState([]);
     const [isChatConnected, setIsChatConnected] = useState(true);
+    const [isAutoScroll, setIsAutoScroll] = useState(true);
 
     const videoRef = useRef(null);
     const [videoEl, setVideoEl] = useState(null)
@@ -158,6 +159,7 @@ export default function Streaming() {
         setVideoEl(el);
     }
     const chatContainerRef = useRef(null);
+    const isScrollingToBottomRef = useRef(false);
 
     // 1. Ambil list semua live yang sedang aktif & polling otomatis setiap 5 detik
     useEffect(() => {
@@ -268,7 +270,7 @@ export default function Streaming() {
         socket.onmessage = (event) => {
             if (!isSubscribed) return;
             const message = event.data;
-            
+
             if (message.includes("PING")) {
                 const reply = message.replace("PING", "PONG")
                 socket.send(reply + '\r\n')
@@ -292,7 +294,7 @@ export default function Streaming() {
 
             const parsed = parseIdnChatMessage(message);
             if (parsed && parsed.type === "chat") {
-                setComments((prev) => [...prev, parsed].slice(-100));
+                setComments((prev) => [...prev, parsed].slice(-1000));
             }
         };
 
@@ -340,12 +342,6 @@ export default function Streaming() {
         };
     }, [streamData?.playback_url, streamData?.status]);
 
-    useEffect(() => {
-        if (chatContainerRef.current) {
-            chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
-        }
-    }, [comments]);
-
     const isScheduled = streamData?.status === "scheduled" || (!streamData?.playback_url && streamData);
 
     const getIdnLiveUrl = (stream) => {
@@ -378,6 +374,40 @@ export default function Streaming() {
             videoEl.removeEventListener("volumechange", handleVolumeChange);
         };
     }, [videoEl]);
+
+    const handleChatScroll = () => {
+        const el = chatContainerRef.current;
+        if (!el) return;
+
+        const isAtBottom = el.scrollHeight - el.scrollTop - el.clientHeight <= 20;
+
+        if (isScrollingToBottomRef.current) {
+            if (isAtBottom) {
+                isScrollingToBottomRef.current = false;
+            }
+            return;
+        }
+
+        setIsAutoScroll(isAtBottom);
+    };
+
+    const scrollToBottom = () => {
+        isScrollingToBottomRef.current = true;
+        setIsAutoScroll(true);
+        if (chatContainerRef.current) {
+            chatContainerRef.current.scrollTo({
+                top: chatContainerRef.current.scrollHeight,
+                behavior: "smooth",
+            });
+        }
+    };
+
+    useEffect(() => {
+        if (!isAutoScroll) return;
+        if (chatContainerRef.current) {
+            chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+        }
+    }, [comments]);
 
     return (
         <div className="space-y-5 pb-16">
@@ -519,7 +549,7 @@ export default function Streaming() {
                 </section>
 
                 {/* Kolom Kanan: Live Chat (Hanya Komentar dari WebSocket) */}
-                <aside className="lg:col-span-4 xl:col-span-3 bg-zinc-900/40 rounded-3xl border border-zinc-800/40 flex flex-col h-137.5 lg:h-[calc(100vh-14rem)] max-h-212.5 overflow-hidden">
+                <aside className="relative lg:col-span-4 xl:col-span-3 bg-zinc-900/40 rounded-3xl border border-zinc-800/40 flex flex-col h-137.5 lg:h-[calc(100vh-14rem)] max-h-212.5 overflow-hidden">
                     <div className="px-5 py-3.5 border-b border-zinc-900 flex items-center justify-between">
                         <div className="flex items-center gap-2">
                             <span className="text-sm font-semibold text-zinc-200">Live Chat</span>
@@ -561,7 +591,10 @@ export default function Streaming() {
                     )}
 
                     {/* Messages Area - Full Height tanpa form chat */}
-                    <div ref={chatContainerRef} className="flex-1 p-4 overflow-y-auto space-y-3.5 custom-scrollbar">
+                    <div
+                        ref={chatContainerRef}
+                        onScroll={handleChatScroll}
+                        className="flex-1 p-4 overflow-y-auto space-y-3.5 custom-scrollbar">
                         {comments.length === 0 && (
                             <div className="h-full flex items-center justify-center text-center p-6 text-zinc-500 text-sm">
                                 Menunggu live chat masuk...
@@ -589,6 +622,17 @@ export default function Streaming() {
                             </div>
                         ))}
                     </div>
+                    {!isAutoScroll && (
+                        <button
+                            onClick={scrollToBottom}
+                            title="Scroll ke komentar terbaru"
+                            className="absolute bottom-4 right-4 z-20 p-2.5 rounded-full bg-zinc-800/90 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 shadow-lg backdrop-blur-sm transition cursor-pointer"
+                        >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                            </svg>
+                        </button>
+                    )}
                 </aside>
             </div>
         </div>

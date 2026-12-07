@@ -410,7 +410,7 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
 
                     <div className="flex p-0.5 w-full min-[540px]:w-[55%] md:w-64.75 lg:w-full xl:w-100 rounded-lg bg-zinc-900 border border-zinc-800">
                         <button
-                            onClick={() => setViewMode('cloud')}
+                            onClick={() => { setViewMode('cloud'), setIsAutoRotating(true) }}
                             className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer flex justify-center items-center w-full gap-1 ${viewMode === 'cloud'
                                 ? 'bg-zinc-800 text-white shadow-sm'
                                 : 'text-zinc-400 hover:text-zinc-200'
