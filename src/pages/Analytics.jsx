@@ -504,7 +504,7 @@ export default function Analytics() {
     const isCurrentSessionLive = Boolean(activeSession && !activeSession.endAt);
 
     return (
-        <div className="space-y-3 lg:space-y-5 pb-20">
+        <div className="space-y-3 pb-20">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-900 pb-5">
                 <div>
@@ -529,7 +529,7 @@ export default function Analytics() {
             </div>
 
             {/* Metrics */}
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
                 <div className="bg-zinc-900/30 border border-zinc-800/40 rounded-lg lg:rounded-xl p-3 lg:p-5">
                     <span className="text-xs text-zinc-400 font-medium">Member Tercatat</span>
                     <p className="text-2xl lg:text-3xl font-semibold text-zinc-100 mt-1">
@@ -594,10 +594,10 @@ export default function Analytics() {
 
             {/* Sentiment, Stream Stats & Word Cloud Section */}
             {selectedStreamer && (
-                <div className="space-y-3 lg:space-y-5">
-                    <div className="flex flex-col lg:flex-row gap-3 lg:gap-4 items-stretch">
+                <div className="space-y-3">
+                    <div className="flex flex-col lg:flex-row gap-3">
                         {/* Kolom Kiri: Sentimen & Statistik Performa Siaran */}
-                        <div className="w-full lg:w-[40%] flex flex-col gap-3 lg:gap-4 shrink-0">
+                        <div className="w-full lg:w-[45%] flex flex-col gap-3">
                             {/* Card Sentimen */}
                             <SentimentCard
                                 sentiment={activeSentiment}

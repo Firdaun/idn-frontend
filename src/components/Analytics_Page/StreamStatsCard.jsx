@@ -53,28 +53,6 @@ export default function StreamStatsCard({
     };
 
     const metrics = [
-        {
-            label: 'Total Nilai Rupiah',
-            value: (
-                <span className="text-emerald-400 font-bold truncate block">
-                    Rp {activeSession?.totalIdr?.toLocaleString('id-ID')}
-                </span>
-            )
-        },
-        {
-            label: 'Total Donasi Gold',
-            value: (
-                <div className="flex items-center gap-1.5 text-amber-300 font-bold">
-                    <img
-                        className="w-4 h-4 object-contain shrink-0"
-                        src="https://cdn.idntimes.com/content-images/icons/virtual-gifts/icons-db4c48e5772bbb084699019e4903ed5c.png"
-                        alt="GOLD"
-                    />
-                    <span>{activeSession?.totalGold?.toLocaleString('id-ID')}</span>
-                    <span className="text-[11px] font-normal text-amber-400/80">Gold</span>
-                </div>
-            )
-        },
         { label: 'Puncak Penonton', value: activeSession?.peakViewers?.toLocaleString('id-ID') },
         { label: 'Rata-rata Penonton', value: Math.round(activeSession?.avgViewers || 0).toLocaleString('id-ID') },
         { label: 'Total Pesan', value: activeSentiment?.totalChat?.toLocaleString('id-ID') },
@@ -103,7 +81,7 @@ export default function StreamStatsCard({
                     </p>
                 </div>
             ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 lg:gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5 lg:gap-3">
                     {metrics.map((metric) => (
                         <div key={metric.label} className="bg-zinc-950/40 border border-zinc-800/60 rounded-lg p-2.5">
                             <span className="text-xs text-zinc-400 font-medium block truncate">{metric.label}</span>
