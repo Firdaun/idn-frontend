@@ -413,7 +413,7 @@ export default function GiftDistributionCard({
                     </div>
 
                     {/* 3 Detail Cards per Fase */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         {/* Awal (Opening) */}
                         {phases.opening && (
                             <div className="bg-zinc-900/60 border border-purple-500/20 rounded-xl p-3 flex flex-col justify-between">
@@ -486,7 +486,7 @@ export default function GiftDistributionCard({
             {/* Grafik Time-Series: Lonjakan Donasi (Bar) & Akumulasi (Line) */}
             <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-zinc-200 flex items-center gap-2">
+                    <span className="text-sm font-semibold text-zinc-200 flex items-center gap-1.5">
                         <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-line preview-icon"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>
                         <span>Kurva Saweran & Akumulasi Sepanjang Siaran</span>
                     </span>
@@ -719,7 +719,7 @@ export default function GiftDistributionCard({
             )}
 
             {/* Grid Bawah: Top Donatur & Gift Terfavorit */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                 {/* Kolom Kiri: Top Donatur (Sultan Siaran) */}
                 <div className="bg-zinc-950/40 border border-zinc-800/40 rounded-xl p-3 space-y-2.5">
                     <div className="flex items-center justify-between border-b border-zinc-800/60 pb-2.5">
@@ -742,7 +742,7 @@ export default function GiftDistributionCard({
                         </span>
                     </div>
 
-                    <div className="bg-zinc-950/40 border border-zinc-800/40 rounded-xl p-5">
+                    <div className="bg-zinc-950/40 border border-zinc-800/40 rounded-lg px-2 py-5">
                         <h4 className="text-xs uppercase tracking-wider text-zinc-400 font-semibold text-center mb-7 flex items-center justify-center gap-1.5">
                             <span className='h-4 w-4'>
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
@@ -848,7 +848,7 @@ export default function GiftDistributionCard({
                                         return (
                                             <div
                                                 key={gifter.userUuid || idx}
-                                                className="h-15.5 bg-zinc-900/40 hover:bg-zinc-900/80 border border-zinc-800/40 rounded-xl px-2.5 flex items-center justify-between gap-2.5 sm:gap-3 transition"
+                                                className="h-15.5 bg-zinc-900/40 hover:bg-zinc-900/80 border border-zinc-800/40 rounded-lg px-2.5 flex items-center justify-between gap-2.5 sm:gap-3 transition"
                                             >
                                                 {/* Kolom Kiri: Profil & Peringkat Donatur */}
                                                 <div className="flex items-center gap-2.5 min-w-0 w-32 sm:w-40 md:w-44 shrink-0">
@@ -930,7 +930,7 @@ export default function GiftDistributionCard({
                         </span>
                     </div>
 
-                    <div className="bg-zinc-950/40 border border-zinc-800/40 rounded-xl p-5">
+                    <div className="bg-zinc-950/40 border border-zinc-800/40 rounded-lg px-2 py-5">
                         <h4 className="text-xs uppercase tracking-wider text-zinc-400 font-semibold text-center mb-7 flex items-center justify-center gap-1.5">
                             <span className='text-amber-500'><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gift preview-icon"><path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1"/></svg></span>
                             <span>Top 3 Gifts</span>
@@ -1025,14 +1025,14 @@ export default function GiftDistributionCard({
                                             <div
                                                 key={gift.giftName}
                                                 onClick={() => { toggleGiftExpand(gift.giftName); requestAnimationFrame(topGift.refresh); }}
-                                                className={`mb-2 break-inside-avoid flex flex-col rounded-xl p-2.5 cursor-pointer transition-all duration-200 border ${isExpanded
+                                                className={`mb-2 break-inside-avoid flex flex-col rounded-lg p-2.5 cursor-pointer transition-all duration-200 border ${isExpanded
                                                     ? 'bg-zinc-900/90 border-amber-500/50 shadow-lg shadow-amber-500/5 ring-1 ring-amber-500/20'
                                                     : 'bg-zinc-900/40 hover:bg-zinc-900/80 border-zinc-800/60 hover:border-zinc-700/80'
                                                     }`}
                                             >
                                                 {/* Baris Utama */}
-                                                <div className="flex justify-between w-full items-center gap-2">
-                                                    <div className="flex items-center gap-2 min-w-0">
+                                                <div className="flex justify-between w-full items-center">
+                                                    <div className="flex items-center gap-2.5 min-w-0">
                                                         <div className="font-bold h-4 w-4 text-[12px] text-zinc-400">
                                                             {rankBadge}
                                                         </div>

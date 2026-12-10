@@ -65,7 +65,8 @@ export default function StreamStatsCard({
         <div id="analytics-stats-card" className="bg-zinc-900/40 border border-zinc-800/50 rounded-xl p-4 lg:p-5 space-y-3 lg:space-y-5 flex-1">
             <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2.5 lg:pb-5">
                 <span className="text-sm sm:text-base font-semibold text-zinc-100 flex items-center gap-2">
-                    <span>📊 Statistik Siaran</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-line preview-icon"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                    Statistik Siaran
                 </span>
                 <span className="text-xs text-zinc-400">
                     {`${countMemberSnapshots(chartData, selectedStreamer?.name, activeSession?.slug)}x cuplikan`}
@@ -134,14 +135,16 @@ export default function StreamStatsCard({
                         </div>
                         <div>
                             <span className="text-[11px] text-zinc-400 block">Penonton</span>
-                            <span className={`font-bold block transition-colors duration-300 ${isSnapshotHighlight ? 'animate-number-flip text-white' : 'text-zinc-100'}`}>
-                                👥 {selectedStreamer.clickedViewers}
+                            <span className={`font-bold flex gap-1 transition-colors duration-300 ${isSnapshotHighlight ? 'animate-number-flip text-white' : 'text-zinc-100'}`}>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users preview-icon"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg> 
+                                {selectedStreamer.clickedViewers}
                             </span>
                         </div>
                         <div>
                             <span className="text-[11px] text-zinc-400 block">Pesan / 30 dtk</span>
-                            <span className={`font-bold block transition-colors duration-300 ${isSnapshotHighlight ? 'animate-number-flip text-white' : 'text-zinc-100'}`}>
-                                💬 {selectedStreamer.clickedChat}
+                            <span className={`font-bold flex gap-1 transition-colors duration-300 ${isSnapshotHighlight ? 'animate-number-flip text-white' : 'text-zinc-100'}`}>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle-more preview-icon"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/></svg>
+                                {selectedStreamer.clickedChat}
                             </span>
                         </div>
                         <div>
