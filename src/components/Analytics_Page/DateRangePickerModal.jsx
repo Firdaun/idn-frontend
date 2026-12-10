@@ -318,12 +318,17 @@ export default function DateRangePickerModal({
             }
 
             return (
-                <div className="flex h-5 flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
-                    <span className="text-sky-400 font-semibold">{fmt(tempStart)} ({timeStr})</span>
+                <div className="flex w-62 flex-row justify-between">
+                    <div>
+                        <span className="text-[11px] text-zinc-500 block">Status Pilihan:</span>
+                        <span className="text-sky-400 font-semibold">{fmt(tempStart)} ({timeStr})</span>
+                    </div>
                     {!isInvalidTime && (
-                        <span className="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 font-medium w-fit">
-                            Durasi {durStr}
-                        </span>
+                        <div className='flex'>
+                            <span className="text-[11px] mt-auto px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 font-sm">
+                                Durasi {durStr}
+                            </span>
+                        </div>
                     )}
                 </div>
             );
@@ -332,7 +337,7 @@ export default function DateRangePickerModal({
         if (tempEnd) {
             const diffDays = Math.round((tempEnd - tempStart) / (1000 * 60 * 60 * 24)) + 1;
             return (
-                <div className="flex h-5 flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                <div className="flex w-48 flex-row justify-between">
                     <span className="text-sky-400 font-semibold">{fmt(tempStart)} — {fmt(tempEnd)}</span>
                     <span className="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 font-medium w-fit">
                         Rentang {diffDays} Hari
@@ -361,10 +366,10 @@ export default function DateRangePickerModal({
             {/* Modal Dialog */}
             <div
                 ref={modalRef}
-                className="relative w-full max-w-sm sm:max-w-md bg-zinc-950 border border-zinc-800/90 rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col select-none"
+                className="relative w-full max-w-md bg-zinc-950 border border-zinc-800/90 rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col select-none"
             >
                 {/* Header dengan Toggle Kalender & Jam */}
-                <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800/80 bg-zinc-900/50">
+                <div className="flex items-center justify-between p-3 border-b border-zinc-800/80 bg-zinc-900/50">
                     <div className="flex items-center w-full justify-between gap-2">
                         <div className="flex items-center gap-2">
                             <button
@@ -373,7 +378,7 @@ export default function DateRangePickerModal({
                                 className={`w-8 h-8 rounded-lg flex items-center justify-center transition cursor-pointer border ${mode === 'date' ? 'text-sky-400 bg-sky-500/15 border-sky-500/30' : 'text-zinc-400 hover:text-white hover:bg-zinc-800 border-transparent'}`}
                                 title="Mode Kalender (Pilih Tanggal)"
                             >
-                                <svg className="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><rect x="40" y="40" width="176" height="176" rx="8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" /><line x1="176" y1="24" x2="176" y2="56" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" /><line x1="80" y1="24" x2="80" y2="56" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" /><line x1="40" y1="88" x2="216" y2="88" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" /><polyline points="88 128 104 120 104 184" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" /><path d="M138.14,128a16,16,0,1,1,26.64,17.63L136,184h32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" /></svg>
+                                <svg className="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><rect x="40" y="40" width="176" height="176" rx="8" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="176" y1="24" x2="176" y2="56" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="80" y1="24" x2="80" y2="56" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="40" y1="88" x2="216" y2="88" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="88 128 104 120 104 184" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M138.14,128a16,16,0,1,1,26.64,17.63L136,184h32" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg>
                             </button>
                             <h3 className="text-sm font-semibold text-zinc-100">
                                 {mode === 'date' ? 'Pilih Tanggal & Rentang Waktu' : 'Pengaturan Rentang Jam'}
@@ -389,7 +394,7 @@ export default function DateRangePickerModal({
                             className={`w-8 h-8 rounded-lg flex items-center justify-center transition cursor-pointer border ${mode === 'time' ? 'text-sky-400 bg-sky-500/15 border-sky-500/30' : 'text-zinc-400 hover:text-white hover:bg-zinc-800 border-transparent'}`}
                             title="Mode Jam (Atur Rentang Jam)"
                         >
-                            <svg className="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="128" r="96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" /><polyline points="128 72 128 128 184 128" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" /></svg>
+                            <svg className="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="128" r="96" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="128 72 128 128 184 128" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg>
                         </button>
                     </div>
                 </div>
@@ -562,15 +567,12 @@ export default function DateRangePickerModal({
                 )}
 
                 {/* Footer with Summary & Actions */}
-                <div className="p-3.5 px-4 h-16.75 bg-zinc-900/60 border-t border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                    <div className="flex flex-col justify-between">
-                        <span className="text-[11px] text-zinc-500 block">Status Pilihan:</span>
-                        <div className="text-xs">
-                            {selectionSummary}
-                        </div>
-                    </div>
+                <div className="p-3 bg-zinc-900/60 border-t border-zinc-800/80 flex flex-row items-center justify-between text-xs">
+                    {/* <div className=""> */}
+                    {selectionSummary}
+                    {/* </div> */}
 
-                    <div className="flex items-center justify-end gap-2 shrink-0">
+                    <div className="flex items-center justify-end gap-2">
                         <button
                             type="button"
                             onClick={onClose}
