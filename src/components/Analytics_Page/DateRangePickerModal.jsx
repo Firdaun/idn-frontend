@@ -13,15 +13,25 @@ function TimeRollerColumn({ value, min = 0, max = 59, onChange, label }) {
     const prevVal = (value - 1 + total) % total;
     const nextVal = (value + 1) % total;
 
-    const handleWheel = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        if (e.deltaY < 0) {
-            onChange(nextVal);
-        } else if (e.deltaY > 0) {
-            onChange(prevVal);
-        }
-    };
+    const containerRef = useRef(null);
+
+    useEffect(() => {
+        const el = containerRef.current;
+        if (!el) return;
+
+        const handleWheel = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.deltaY < 0) {
+                onChange(nextVal);
+            } else if (e.deltaY > 0) {
+                onChange(prevVal);
+            }
+        };
+
+        el.addEventListener('wheel', handleWheel, { passive: false });
+        return () => el.removeEventListener('wheel', handleWheel);
+    }, [onChange, nextVal, prevVal]);
 
     const handlePointerDown = (e) => {
         const startY = e.clientY;
@@ -47,8 +57,8 @@ function TimeRollerColumn({ value, min = 0, max = 59, onChange, label }) {
 
     return (
         <div
+            ref={containerRef}
             className="flex flex-col items-center select-none touch-none"
-            onWheel={handleWheel}
         >
             <span className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider mb-1">
                 {label}

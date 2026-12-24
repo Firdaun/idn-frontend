@@ -271,6 +271,7 @@ export default function Analytics() {
 
     const {
         data: sessionAnalyticsData = {
+            sessions: [],
             sentiment: null,
             wordCloud: [],
             topChatters: [],
@@ -286,6 +287,7 @@ export default function Analytics() {
         gcTime: 1000 * 60 * 15
     });
 
+    const activeSessions = sessionAnalyticsData.sessions;
     const activeSentiment = sessionAnalyticsData.sentiment;
     const activeWordCloud = sessionAnalyticsData.wordCloud;
     const activeTopChatters = sessionAnalyticsData.topChatters;
@@ -482,17 +484,15 @@ export default function Analytics() {
         }
     }, [streamers, isAnalyticsLoading, isAnalyticsFetching, memberSessionsMap, selectedStreamer?.name, selectedStreamer?.slug]);
 
-    const selectedMemberSlug = selectedStreamer?.slug;
     const streamerSessions = useMemo(() => {
-        const allSessions = sessionAnalyticsData?.sessions || [];
-        if (!selectedStreamer?.name || !allSessions.length) return allSessions;
+        if (!selectedStreamer?.name || !activeSessions.length) return activeSessions;
         const slugSet = memberSessionsMap.get(selectedStreamer?.name);
 
-        const visibleSessions = allSessions.filter(s => slugSet?.has(s.slug));
-        return visibleSessions.length > 0 ? visibleSessions : allSessions;
-    }, [sessionAnalyticsData?.sessions, selectedStreamer?.name, selectedMemberSlug, memberSessionsMap]);
+        const visibleSessions = activeSessions.filter(s => slugSet?.has(s.slug));
+        return visibleSessions.length > 0 ? visibleSessions : activeSessions;
+    }, [activeSessions, selectedStreamer?.name, selectedStreamer?.slug, memberSessionsMap]);
 
-    const matchedSessionIndex = streamerSessions.findIndex(s => s.slug === selectedMemberSlug);
+    const matchedSessionIndex = streamerSessions.findIndex(s => s.slug === selectedStreamer?.slug);
     const currentSessionIndex = matchedSessionIndex >= 0 ? matchedSessionIndex : 0;
     const activeSession = streamerSessions.length > 0 ? streamerSessions[currentSessionIndex] : null;
     const isSessionTimeLoading = isSessionLoading || !sessionAnalyticsData || !activeSession;
