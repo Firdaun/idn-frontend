@@ -276,9 +276,16 @@ export default function DateRangePickerModal({
         return cellKey >= tempStart.getTime() && cellKey <= tempEnd.getTime()
     };
 
-    const startTotalMin = startHour * 60 + startMinute;
-    const endTotalMin = endHour * 60 + endMinute;
-    const isInvalidTime = startTotalMin > endTotalMin;
+    const now = new Date();
+    const startDateTime = new Date(tempStart);
+    startDateTime.setHours(startHour, startMinute, 0, 0);
+
+    const endDateTime = new Date(tempEnd || tempStart);
+    endDateTime.setHours(endHour, endMinute, 59, 999);
+
+    const isInvalidOrder = startDateTime >= endDateTime;
+    const isFutureTime = startDateTime > now || endDateTime > now;
+    const isInvalidTime = isInvalidOrder || isFutureTime;
 
     // Apply action
     const handleApply = () => {
@@ -288,8 +295,8 @@ export default function DateRangePickerModal({
             if (isInvalidTime) return;
             onApply({
                 startDate: tempStart,
-                endDate: null,
-                isRange: false,
+                endDate: tempEnd,
+                isRange: Boolean(tempEnd),
                 hasCustomTime: true,
                 startTime: `${String(startHour).padStart(2, '0')}:${String(startMinute).padStart(2, '0')}`,
                 endTime: `${String(endHour).padStart(2, '0')}:${String(endMinute).padStart(2, '0')}`
@@ -318,7 +325,7 @@ export default function DateRangePickerModal({
 
         if (mode === 'time') {
             const timeStr = `${String(startHour).padStart(2, '0')}:${String(startMinute).padStart(2, '0')} - ${String(endHour).padStart(2, '0')}:${String(endMinute).padStart(2, '0')}`;
-            const diffMin = endTotalMin - startTotalMin;
+            const diffMin = endDateTime - startDateTime;
 
             let durStr = '';
             if (diffMin >= 0) {
@@ -399,7 +406,7 @@ export default function DateRangePickerModal({
                             onClick={() => {
                                 setMode('time');
                                 // Custom jam hanya berlaku untuk 1 hari: hilangkan rentang waktu jika ada
-                                setTempEnd(null);
+                                // setTempEnd(null);
                             }}
                             className={`w-8 h-8 rounded-lg flex items-center justify-center transition cursor-pointer border ${mode === 'time' ? 'text-sky-400 bg-sky-500/15 border-sky-500/30' : 'text-zinc-400 hover:text-white hover:bg-zinc-800 border-transparent'}`}
                             title="Mode Jam (Atur Rentang Jam)"

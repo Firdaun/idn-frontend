@@ -81,7 +81,7 @@ export default function Analytics() {
             const [eH, eM] = dateRange.endTime.split(':').map(Number);
 
             start.setHours(sH, sM, 0, 0);
-            const end = new Date(start);
+            const end = new Date(dateRange.endDate || start);
             end.setHours(eH, eM, 59, 999);
 
             return {
