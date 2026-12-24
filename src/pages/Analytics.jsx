@@ -80,15 +80,13 @@ export default function Analytics() {
             const [sH, sM] = dateRange.startTime.split(':').map(Number);
             const [eH, eM] = dateRange.endTime.split(':').map(Number);
 
-            const customStart = new Date(dateRange.startDate);
-            customStart.setHours(sH, sM, 0, 0);
-
-            const customEnd = new Date(dateRange.startDate);
-            customEnd.setHours(eH, eM, 59, 999);
+            start.setHours(sH, sM, 0, 0);
+            const end = new Date(start);
+            end.setHours(eH, eM, 59, 999);
 
             return {
-                start: customStart.toISOString(),
-                end: customEnd.toISOString()
+                start: start.toISOString(),
+                end: end.toISOString()
             };
         }
 
@@ -105,7 +103,7 @@ export default function Analytics() {
         const isToday = start.toDateString() === new Date().toDateString();
         if (isToday) return { start: start.toISOString(), end: null };
 
-        const end = new Date(dateRange.startDate);
+        const end = new Date(start);
         end.setHours(23, 59, 59, 999);
         return { start: start.toISOString(), end: end.toISOString() };
     }, [dateRange]);
@@ -443,15 +441,12 @@ export default function Analytics() {
         const map = new Map();
         if (!chartData.length || !activeStreamers.length) return map
 
-        activeStreamers.forEach(s => {
-            map.set(s.name, new Set());
-        });
-
         chartData.forEach(d => {
             activeStreamers.forEach(s => {
                 const slug = d[`_${s.name}_slug`];
                 if (slug) {
-                    map.get(s.name)?.add(slug);
+                    if (!map.has(s.name)) map.set(s.name, new Set());
+                    map.get(s.name).add(slug);
                 }
             });
         });
