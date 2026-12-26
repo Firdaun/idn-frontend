@@ -205,9 +205,9 @@ export default function Analytics() {
             startDate: today,
             endDate: null,
             isRange: false,
-            hasCustomTime: prev.hasCustomTime,
-            startTime: prev.startTime,
-            endTime: prev.endTime
+            hasCustomTime: false,
+            startTime: null,
+            endTime: null
         }));
     };
 

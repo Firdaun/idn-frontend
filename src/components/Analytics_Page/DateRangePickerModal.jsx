@@ -163,11 +163,19 @@ export default function DateRangePickerModal({
     const [endHour, setEndHour] = useState(initialEnd.hour);
     const [endMinute, setEndMinute] = useState(initialEnd.minute);
 
+    // Tanggal yang dipilih khusus di tab Jam (default mengikuti rentang kalender)
+    const [timeStartDate, setTimeStartDate] = useState(initialStartDate);
+    const [timeEndDate, setTimeEndDate] = useState(() => (initialIsRange && initialEndDate) ? new Date(initialEndDate) : initialStartDate);
+
     // Sync draft states when modal opens
     useEffect(() => {
         if (isOpen) {
-            setTempStart(initialStartDate);
-            setTempEnd((initialIsRange && initialEndDate) ? new Date(initialEndDate) : null);
+            const startD = new Date(initialStartDate);
+            const endD = (initialIsRange && initialEndDate) ? new Date(initialEndDate) : null;
+            setTempStart(startD);
+            setTempEnd(endD);
+            setTimeStartDate(startD);
+            setTimeEndDate(endD || startD);
             setNavDate(new Date(initialStartDate.getFullYear(), initialStartDate.getMonth(), 1));
             setMode(initialHasCustomTime ? 'time' : 'date');
 
@@ -276,11 +284,26 @@ export default function DateRangePickerModal({
         return cellKey >= tempStart.getTime() && cellKey <= tempEnd.getTime()
     };
 
+    // Daftar tanggal dari rentang yang dipilih di kalender untuk dropdown tab Jam
+    const rangeDateOptions = (() => {
+        if (!tempStart) return [];
+        const options = [];
+        const start = new Date(tempStart);
+        const end = new Date(tempEnd || tempStart);
+        end.setHours(0, 0, 0, 0);
+        const cursor = new Date(start);
+        while (cursor <= end) {
+            options.push(new Date(cursor));
+            cursor.setDate(cursor.getDate() + 1);
+        }
+        return options;
+    })();
+
     const now = new Date();
-    const startDateTime = new Date(tempStart);
+    const startDateTime = new Date(timeStartDate);
     startDateTime.setHours(startHour, startMinute, 0, 0);
 
-    const endDateTime = new Date(tempEnd || tempStart);
+    const endDateTime = new Date(timeEndDate);
     endDateTime.setHours(endHour, endMinute, 59, 999);
 
     const isInvalidOrder = startDateTime >= endDateTime;
@@ -293,10 +316,15 @@ export default function DateRangePickerModal({
 
         if (mode === 'time') {
             if (isInvalidTime) return;
+            const appliedStart = new Date(timeStartDate);
+            const appliedEnd = new Date(timeEndDate);
+            appliedEnd.setHours(0, 0, 0, 0);
+            const isSameDay = appliedStart.getTime() === appliedEnd.getTime();
+
             onApply({
-                startDate: tempStart,
-                endDate: tempEnd,
-                isRange: Boolean(tempEnd),
+                startDate: appliedStart,
+                endDate: isSameDay ? null : appliedEnd,
+                isRange: !isSameDay,
                 hasCustomTime: true,
                 startTime: `${String(startHour).padStart(2, '0')}:${String(startMinute).padStart(2, '0')}`,
                 endTime: `${String(endHour).padStart(2, '0')}:${String(endMinute).padStart(2, '0')}`
@@ -324,8 +352,13 @@ export default function DateRangePickerModal({
         });
 
         if (mode === 'time') {
-            const timeStr = `${String(startHour).padStart(2, '0')}:${String(startMinute).padStart(2, '0')} - ${String(endHour).padStart(2, '0')}:${String(endMinute).padStart(2, '0')}`;
-            const diffMin = endDateTime - startDateTime;
+            const startTimeStr = `${String(startHour).padStart(2, '0')}:${String(startMinute).padStart(2, '0')}`;
+            const endTimeStr = `${String(endHour).padStart(2, '0')}:${String(endMinute).padStart(2, '0')}`;
+            const isSameTimeDay = timeStartDate.toDateString() === timeEndDate.toDateString();
+            const labelStr = isSameTimeDay
+                ? `${fmt(timeStartDate)} (${startTimeStr} - ${endTimeStr})`
+                : `${fmt(timeStartDate)} ${startTimeStr} — ${fmt(timeEndDate)} ${endTimeStr}`;
+            const diffMin = Math.round((endDateTime - startDateTime) / 60000);
 
             let durStr = '';
             if (diffMin >= 0) {
@@ -338,7 +371,7 @@ export default function DateRangePickerModal({
                 <div className="flex w-62 flex-row justify-between">
                     <div>
                         <span className="text-[11px] text-zinc-500 block">Status Pilihan:</span>
-                        <span className="text-sky-400 font-semibold">{fmt(tempStart)} ({timeStr})</span>
+                        <span className="text-sky-400 font-semibold">{labelStr}</span>
                     </div>
                     {!isInvalidTime && (
                         <div className='flex'>
@@ -405,8 +438,8 @@ export default function DateRangePickerModal({
                             type="button"
                             onClick={() => {
                                 setMode('time');
-                                // Custom jam hanya berlaku untuk 1 hari: hilangkan rentang waktu jika ada
-                                // setTempEnd(null);
+                                setTimeStartDate(tempStart)
+                                setTimeEndDate(tempEnd || tempStart)
                             }}
                             className={`w-8 h-8 rounded-lg flex items-center justify-center transition cursor-pointer border ${mode === 'time' ? 'text-sky-400 bg-sky-500/15 border-sky-500/30' : 'text-zinc-400 hover:text-white hover:bg-zinc-800 border-transparent'}`}
                             title="Mode Jam (Atur Rentang Jam)"
@@ -521,6 +554,19 @@ export default function DateRangePickerModal({
                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                                     Jam Mulai
                                 </span>
+                                {rangeDateOptions.length > 1 && (
+                                    <select
+                                        value={timeStartDate.getTime()}
+                                        onChange={(e) => setTimeStartDate(new Date(Number(e.target.value)))}
+                                        className="mb-2 px-2 py-1 text-[11px] font-medium rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-emerald-500/50 cursor-pointer"
+                                    >
+                                        {rangeDateOptions.map((d) => (
+                                            <option key={d.getTime()} value={d.getTime()}>
+                                                {d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
+                                            </option>
+                                        ))}
+                                    </select>
+                                )}
                                 <div className="flex items-center gap-1.5 sm:gap-2">
                                     <TimeRollerColumn
                                         value={startHour}
@@ -552,6 +598,19 @@ export default function DateRangePickerModal({
                                     <span className="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
                                     Jam Selesai
                                 </span>
+                                {rangeDateOptions.length > 1 && (
+                                    <select
+                                        value={timeEndDate.getTime()}
+                                        onChange={(e) => setTimeEndDate(new Date(Number(e.target.value)))}
+                                        className="mb-2 px-2 py-1 text-[11px] font-medium rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-rose-500/50 cursor-pointer"
+                                    >
+                                        {rangeDateOptions.map((d) => (
+                                            <option key={d.getTime()} value={d.getTime()}>
+                                                {d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
+                                            </option>
+                                        ))}
+                                    </select>
+                                )}
                                 <div className="flex items-center gap-1.5 sm:gap-2">
                                     <TimeRollerColumn
                                         value={endHour}
