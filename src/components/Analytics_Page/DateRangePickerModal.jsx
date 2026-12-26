@@ -368,7 +368,7 @@ export default function DateRangePickerModal({
             }
 
             return (
-                <div className="flex w-62 flex-row justify-between">
+                <div className="flex w-full gap-2 flex-row">
                     <div>
                         <span className="text-[11px] text-zinc-500 block">Status Pilihan:</span>
                         <span className="text-sky-400 font-semibold">{labelStr}</span>
@@ -376,7 +376,7 @@ export default function DateRangePickerModal({
                     {!isInvalidTime && (
                         <div className='flex'>
                             <span className="text-[11px] mt-auto px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 font-sm">
-                                Durasi {durStr}
+                                {durStr}
                             </span>
                         </div>
                     )}
@@ -644,9 +644,7 @@ export default function DateRangePickerModal({
 
                 {/* Footer with Summary & Actions */}
                 <div className="p-3 bg-zinc-900/60 border-t border-zinc-800/80 flex flex-row items-center justify-between text-xs">
-                    {/* <div className=""> */}
                     {selectionSummary}
-                    {/* </div> */}
 
                     <div className="flex items-center justify-end gap-2">
                         <button
