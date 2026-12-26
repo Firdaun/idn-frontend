@@ -857,7 +857,7 @@ export default function GiftDistributionCard({
                                                     </span>
                                                     <UserAvatar user={gifter} sizeClass="w-8 h-8 text-xs" />
                                                     <div className="min-w-0 flex-1">
-                                                        <p className="text-xs font-semibold text-zinc-200 truncate" title={gifter.userName}>
+                                                        <p style={{color: getUserNameColor(idx)}} className="text-xs font-semibold text-zinc-200 truncate" title={gifter.userName}>
                                                             {gifter.userName}
                                                         </p>
                                                         <span className="text-[11px] text-zinc-500 block truncate">
@@ -1047,7 +1047,7 @@ export default function GiftDistributionCard({
                                                             <span className="text-sm">🎁</span>
                                                         )}
                                                         <div className="min-w-0">
-                                                            <p className={`text-xs font-semibold truncate transition ${isExpanded ? 'text-amber-200' : 'text-zinc-200'}`}>
+                                                            <p style={{color: getUserNameColor(idx)}} className={`text-xs font-semibold truncate transition ${isExpanded ? 'text-amber-200' : 'text-zinc-200'}`}>
                                                                 {gift.giftName}
                                                             </p>
                                                             <span className="text-[11px] text-zinc-500">
