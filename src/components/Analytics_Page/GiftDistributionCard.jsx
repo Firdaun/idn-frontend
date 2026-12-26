@@ -4,22 +4,22 @@ import { UserAvatar, GiftItemsProfile } from './UserAvatar';
 import { formatAxisTime, formatAxisTimeSecond } from '../../../utils/analyticsHelpers';
 
 const getWordColor = (idx) => {
-        if (idx === 0) return '#f59e0b';
-        if (idx === 1) return '#3b82f6';
-        if (idx === 2) return '#a855f7';
-        if (idx < 10) return '#06b6d4';
-        if (idx < 25) return '#14b8a6';
-        return '#e2e8f0';
-    };
+    if (idx === 0) return '#f59e0b';
+    if (idx === 1) return '#3b82f6';
+    if (idx === 2) return '#a855f7';
+    if (idx < 10) return '#06b6d4';
+    if (idx < 25) return '#14b8a6';
+    return '#e2e8f0';
+};
 
-    const getUserNameColor = (idx) => {
-        if (idx === 0) return '#fde68a';
-        if (idx === 1) return '#bfdbfe';
-        if (idx === 2) return '#e9d5ff';
-        if (idx < 10) return '#a5f3fc';
-        if (idx < 25) return '#99f6e4';
-        return '#e2e8f0';
-    }
+const getUserNameColor = (idx) => {
+    if (idx === 0) return '#fde68a';
+    if (idx === 1) return '#bfdbfe';
+    if (idx === 2) return '#e9d5ff';
+    if (idx < 10) return '#a5f3fc';
+    if (idx < 25) return '#99f6e4';
+    return '#e2e8f0';
+}
 
 function useScrollThumbs() {
     const containerRef = useRef(null);
@@ -255,7 +255,7 @@ export default function GiftDistributionCard({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800/60 pb-3">
                 <div className="flex items-center gap-2.5">
                     <span className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-500 text-lg flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-gift preview-icon"><path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-gift preview-icon"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></svg>
                     </span>
                     <div>
                         <h3 className="text-base sm:text-lg font-bold text-zinc-100 flex items-center gap-2">
@@ -272,7 +272,7 @@ export default function GiftDistributionCard({
 
                 {pattern && (
                     <div className="self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-linear-to-r from-amber-500/15 to-orange-500/15 border border-amber-500/30 text-amber-500 shadow-sm">
-                        <span className="text-amber-500 "><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-zap preview-icon"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/></svg></span>
+                        <span className="text-amber-500 "><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-zap preview-icon"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></span>
                         <span className="font-semibold">{pattern}</span>
                     </div>
                 )}
@@ -356,7 +356,7 @@ export default function GiftDistributionCard({
                 {peakMoment && (
                     <div className="shrink-0 bg-zinc-900/90 border border-amber-500/30 rounded-xl p-3 flex items-center gap-3 shadow-md">
                         <div className="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 text-base">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-flame preview-icon"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-flame preview-icon"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></svg>
                         </div>
                         <div>
                             <span className="text-[11px] text-zinc-400 font-medium block">
@@ -487,7 +487,7 @@ export default function GiftDistributionCard({
             <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <span className="text-sm font-semibold text-zinc-200 flex items-center gap-1.5">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chart-line preview-icon"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chart-line preview-icon"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="m19 9-5 5-4-4-3 3" /></svg>
                         <span>Kurva Saweran & Akumulasi Sepanjang Siaran</span>
                     </span>
                     <div className="flex items-center gap-4 text-xs">
@@ -658,7 +658,7 @@ export default function GiftDistributionCard({
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                             <span className="text-amber-500 flex items-center gap-1 font-bold text-sm">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-search preview-icon"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-search preview-icon"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
                                 <p>Detail Momen Pukul {selectedSnapshot.payload.timeLabel}</p>
                             </span>
                             <span className="text-xs text-zinc-400">
@@ -838,11 +838,11 @@ export default function GiftDistributionCard({
                                 <div className="space-y-2">
                                     {giftData.topGifters.map((gifter, idx) => {
                                         let rankBadge
-                                        idx === 0 ? rankBadge = <span className='text-amber-500'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span>:
-                                        idx === 1 ? rankBadge = <span className='text-blue-500'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span>:
-                                        idx === 2 ? rankBadge = <span className='text-purple-500'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span>:
-                                        rankBadge = `#${idx + 1}`;
-                                        
+                                        idx === 0 ? rankBadge = <span className='text-amber-500'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> :
+                                            idx === 1 ? rankBadge = <span className='text-blue-500'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> :
+                                                idx === 2 ? rankBadge = <span className='text-purple-500'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> :
+                                                    rankBadge = `#${idx + 1}`;
+
                                         const gifts = normalizeGifterGifts(gifter.gifts)
 
                                         return (
@@ -857,7 +857,7 @@ export default function GiftDistributionCard({
                                                     </span>
                                                     <UserAvatar user={gifter} sizeClass="w-8 h-8 text-xs" />
                                                     <div className="min-w-0 flex-1">
-                                                        <p style={{color: getUserNameColor(idx)}} className="text-xs font-semibold text-zinc-200 truncate" title={gifter.userName}>
+                                                        <p style={{ color: getUserNameColor(idx) }} className="text-xs font-semibold text-zinc-200 truncate" title={gifter.userName}>
                                                             {gifter.userName}
                                                         </p>
                                                         <span className="text-[11px] text-zinc-500 block truncate">
@@ -922,7 +922,7 @@ export default function GiftDistributionCard({
                 <div className="bg-zinc-950/40 border border-zinc-800/40 rounded-xl p-3 space-y-2.5">
                     <div className="flex items-center justify-between border-b border-zinc-800/60 pb-2.5">
                         <span className="text-xs font-bold text-zinc-200 uppercase tracking-wider flex items-center gap-1.5">
-                            <span className='text-amber-500'><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-gift preview-icon"><path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1"/></svg></span>
+                            <span className='text-amber-500'><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-gift preview-icon"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></svg></span>
                             <span>Katalog Gift Terfavorit</span>
                         </span>
                         <span className="text-[11px] text-zinc-500">
@@ -932,7 +932,7 @@ export default function GiftDistributionCard({
 
                     <div className="bg-zinc-950/40 border border-zinc-800/40 rounded-lg px-2 py-5">
                         <h4 className="text-xs uppercase tracking-wider text-zinc-400 font-semibold text-center mb-7 flex items-center justify-center gap-1.5">
-                            <span className='text-amber-500'><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-gift preview-icon"><path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1"/></svg></span>
+                            <span className='text-amber-500'><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-gift preview-icon"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></svg></span>
                             <span>Top 3 Gifts</span>
                         </h4>
 
@@ -966,7 +966,7 @@ export default function GiftDistributionCard({
                                     <span className='h-4 w-4'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #1
                                 </div>
                                 <div className="mt-1 relative">
-                                    <GiftItemsProfile user={top1Gift} sizeClass="w-16 h-16 text-base"/>
+                                    <GiftItemsProfile user={top1Gift} sizeClass="w-16 h-16 text-base" />
                                 </div>
                                 <span className="font-bold text-sm text-amber-200 mt-2 truncate max-w-full" title={top1Gift.giftName}>
                                     {top1Gift.giftName}
@@ -988,7 +988,7 @@ export default function GiftDistributionCard({
                                         <span className='h-4 w-4'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #3
                                     </div>
                                     <div className="mt-1">
-                                        <GiftItemsProfile user={top3Gift} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm"/>
+                                        <GiftItemsProfile user={top3Gift} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" />
                                     </div>
                                     <span className="font-semibold text-xs sm:text-sm text-purple-200 mt-2 truncate max-w-full" title={top3Gift.giftName}>
                                         {top3Gift.giftName}
@@ -1017,10 +1017,10 @@ export default function GiftDistributionCard({
                                     {giftData.topGifts.map((gift, idx) => {
                                         const isExpanded = expandedGifts.has(gift.giftName);
                                         let rankBadge
-                                        idx === 0 ? rankBadge = <span className=' text-amber-500'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span>:
-                                        idx === 1 ? rankBadge = <span className=' text-blue-500'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span>:
-                                        idx === 2 ? rankBadge = <span className=' text-purple-500'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span>:
-                                        rankBadge = `#${idx + 1}`;
+                                        idx === 0 ? rankBadge = <span className=' text-amber-500'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> :
+                                            idx === 1 ? rankBadge = <span className=' text-blue-500'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> :
+                                                idx === 2 ? rankBadge = <span className=' text-purple-500'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> :
+                                                    rankBadge = `#${idx + 1}`;
                                         return (
                                             <div
                                                 key={gift.giftName}
@@ -1037,25 +1037,25 @@ export default function GiftDistributionCard({
                                                             {rankBadge}
                                                         </div>
                                                         <div className='flex gap-2 items-center'>
-                                                        {isValidImageUrl(gift.giftIconUrl) ? (
-                                                            <img
-                                                                src={gift.giftIconUrl}
-                                                                alt={gift.giftName}
-                                                                className="w-9 h-9 scale-110"
-                                                            />
-                                                        ) : (
-                                                            <span className="text-sm">🎁</span>
-                                                        )}
-                                                        <div className="min-w-0">
-                                                            <p style={{color: getUserNameColor(idx)}} className={`text-xs font-semibold truncate transition ${isExpanded ? 'text-amber-200' : 'text-zinc-200'}`}>
-                                                                {gift.giftName}
-                                                            </p>
-                                                            <span className="text-[11px] text-zinc-500">
-                                                                {Number(gift.totalCount || 0).toLocaleString('id-ID')}x dikirim
-                                                            </span>
+                                                            {isValidImageUrl(gift.giftIconUrl) ? (
+                                                                <img
+                                                                    src={gift.giftIconUrl}
+                                                                    alt={gift.giftName}
+                                                                    className="w-9 h-9 scale-110"
+                                                                />
+                                                            ) : (
+                                                                <div className="text-sm w-9 h-9 flex justify-center items-center scale-130">🎁</div>
+                                                            )}
+                                                            <div className="min-w-0">
+                                                                <p style={{ color: getUserNameColor(idx) }} className={`text-xs font-semibold truncate transition ${isExpanded ? 'text-amber-200' : 'text-zinc-200'}`}>
+                                                                    {gift.giftName}
+                                                                </p>
+                                                                <span className="text-[11px] text-zinc-500">
+                                                                    {Number(gift.totalCount || 0).toLocaleString('id-ID')}x dikirim
+                                                                </span>
+                                                            </div>
                                                         </div>
-                                                        </div>
-                                                        
+
                                                     </div>
 
                                                     <div className="flex items-center gap-2 shrink-0">
