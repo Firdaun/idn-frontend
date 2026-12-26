@@ -152,12 +152,7 @@ export default function Streaming() {
     const [isChatConnected, setIsChatConnected] = useState(true);
     const [isAutoScroll, setIsAutoScroll] = useState(true);
 
-    const videoRef = useRef(null);
     const [videoEl, setVideoEl] = useState(null)
-    const setVideoRefs = (el) => {
-        videoRef.current = el;
-        setVideoEl(el);
-    }
     const chatContainerRef = useRef(null);
     const isScrollingToBottomRef = useRef(false);
 
@@ -177,7 +172,7 @@ export default function Streaming() {
                 if (streamList.length > 0) {
                     setError(null);
                     const found = streamList.find(s => s.slug === slugFromUrl);
-                    setActiveSlug(found.slug);
+                    setActiveSlug(found?.slug || streamList[0].slug);
                 } else if (isInitial) {
                     setError("Sedang tidak ada live yang aktif.");
                 }
@@ -308,8 +303,7 @@ export default function Streaming() {
 
     // 4. Putar stream HLS
     useEffect(() => {
-        const video = videoRef.current;
-        if (!video || !streamData?.playback_url || streamData?.status === "scheduled") return;
+        if (!videoEl || !streamData?.playback_url || streamData?.status === "scheduled") return;
 
         let hls;
 
@@ -320,18 +314,18 @@ export default function Streaming() {
             });
 
             hls.loadSource(streamData.playback_url);
-            hls.attachMedia(video);
+            hls.attachMedia(videoEl);
 
             hls.on(Hls.Events.MANIFEST_PARSED, () => {
-                video.play().catch(() => {
-                    video.muted = true;
-                    video.play();
+                videoEl.play().catch(() => {
+                    videoEl.muted = true;
+                    videoEl.play();
                 });
             });
-        } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-            video.src = streamData.playback_url;
-            video.addEventListener("loadedmetadata", () => {
-                video.play();
+        } else if (videoEl.canPlayType("application/vnd.apple.mpegurl")) {
+            videoEl.src = streamData.playback_url;
+            videoEl.addEventListener("loadedmetadata", () => {
+                videoEl.play();
             });
         }
 
@@ -340,7 +334,7 @@ export default function Streaming() {
                 hls.destroy();
             }
         };
-    }, [streamData?.playback_url, streamData?.status]);
+    }, [videoEl, streamData?.playback_url, streamData?.status]);
 
     const isScheduled = streamData?.status === "scheduled" || (!streamData?.playback_url && streamData);
 
@@ -497,7 +491,7 @@ export default function Streaming() {
                             </div>
                         ) : (
                             <video
-                                ref={setVideoRefs}
+                                ref={setVideoEl}
                                 controls
                                 playsInline
                                 poster={streamData?.image_url}
