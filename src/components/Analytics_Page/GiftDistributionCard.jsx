@@ -1,5 +1,5 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
-import { ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid, Tooltip, Brush } from 'recharts';
+import { ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid, Tooltip, Brush, Cell, LabelList, Rectangle } from 'recharts';
 import { UserAvatar, GiftItemsProfile } from './UserAvatar';
 import { formatAxisTime, formatAxisTimeSecond } from '../../../utils/analyticsHelpers';
 
@@ -155,6 +155,108 @@ export default function GiftDistributionCard({
         topGift.refresh();
     }, [giftData]);
 
+    const [selectedDonor, setSelectedDonor] = useState(null);
+    const [isDonorHighlightActive, setIsDonorHighlightActive] = useState(false);
+    const chartSectionRef = useRef(null);
+    const scrollFallbackTimerRef = useRef(null);
+
+    useEffect(() => {
+        setSelectedDonor(null);
+        setIsDonorHighlightActive(false);
+    }, [giftData]);
+
+    useEffect(() => () => clearTimeout(scrollFallbackTimerRef.current), []);
+
+    const isDonorMatch = (entry, donor) => {
+        if (!entry || !donor) return false;
+        if (donor.userUuid && entry.userUuid) return entry.userUuid === donor.userUuid;
+        return entry.userName === donor.userName;
+    };
+
+    const handleSelectDonor = (gifter) => {
+        const isSame = selectedDonor && isDonorMatch(selectedDonor, gifter);
+        if (isSame) {
+            clearTimeout(scrollFallbackTimerRef.current);
+            setSelectedDonor(null);
+            setIsDonorHighlightActive(false);
+            return;
+        }
+
+        setSelectedDonor({ userUuid: gifter.userUuid, userName: gifter.userName });
+        setIsDonorHighlightActive(false);
+
+        const targetEl = chartSectionRef.current;
+        if (!targetEl) {
+            setIsDonorHighlightActive(true);
+            return;
+        }
+
+        let done = false;
+        const activate = () => {
+            if (done) return;
+            done = true;
+            window.removeEventListener('scrollend', activate);
+            clearTimeout(scrollFallbackTimerRef.current);
+            setIsDonorHighlightActive(true);
+        };
+
+        const rect = targetEl.getBoundingClientRect();
+        const isAlreadyVisible = rect.top >= 40 && rect.bottom <= window.innerHeight - 20;
+
+        if (isAlreadyVisible) {
+            activate();
+            return;
+        }
+
+        if ('onscrollend' in window) {
+            window.addEventListener('scrollend', activate, { once: true });
+        }
+        scrollFallbackTimerRef.current = setTimeout(activate, 600);
+
+        targetEl.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
+    };
+
+    const chartTimeline = useMemo(() => {
+        const rawTimeline = giftData?.timeline || [];
+        if (!selectedDonor || !isDonorHighlightActive) return rawTimeline;
+
+        return rawTimeline.map((item) => {
+            const gifters = Array.isArray(item.gifters) ? item.gifters : [];
+            const matched = gifters.filter((g) => isDonorMatch(g, selectedDonor));
+            if (matched.length === 0) {
+                return {
+                    ...item,
+                    hasSelectedDonor: false,
+                    donorGifts: []
+                };
+            }
+
+            const grouped = new Map();
+            matched.forEach((g) => {
+                const key = g.giftName;
+                const existing = grouped.get(key);
+                if (existing) {
+                    existing.count += 1;
+                } else {
+                    grouped.set(key, {
+                        name: key,
+                        iconUrl: g.giftIconUrl,
+                        count: 1
+                    });
+                }
+            });
+
+            return {
+                ...item,
+                hasSelectedDonor: true,
+                donorGifts: [...grouped.values()]
+            };
+        });
+    }, [giftData?.timeline, selectedDonor, isDonorHighlightActive]);
+
     const sortedGifters = useMemo(() => {
         const list = selectedSnapshot?.payload?.gifters ?? [];
         return [...list].sort((a, b) => b.gold - a.gold);
@@ -237,6 +339,15 @@ export default function GiftDistributionCard({
         );
     }
 
+    const maxDonorGiftRows = chartTimeline.reduce(
+        (max, item) => Math.max(max, item.donorGifts?.length ?? 0),
+        0
+    );
+
+    const chartTopMargin =
+        isDonorHighlightActive && selectedDonor
+            ? Math.max(10, maxDonorGiftRows * 27 + 14)
+            : 10;
     const {
         totalGold = 0,
         totalIdr = 0,
@@ -484,12 +595,31 @@ export default function GiftDistributionCard({
             )}
 
             {/* Grafik Time-Series: Lonjakan Donasi (Bar) & Akumulasi (Line) */}
-            <div className="space-y-3">
+            <div ref={chartSectionRef} className="space-y-3 scroll-mt-24">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-zinc-200 flex items-center gap-1.5">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chart-line preview-icon"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="m19 9-5 5-4-4-3 3" /></svg>
-                        <span>Kurva Saweran & Akumulasi Sepanjang Siaran</span>
-                    </span>
+                    <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-sm font-semibold text-zinc-200 flex items-center gap-1.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chart-line preview-icon"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="m19 9-5 5-4-4-3 3" /></svg>
+                            <span>Kurva Saweran & Akumulasi Sepanjang Siaran</span>
+                        </span>
+                        {selectedDonor && (
+                            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/15 border border-amber-500/30 text-amber-300">
+                                <span>Filter: {selectedDonor.userName}</span>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        clearTimeout(scrollFallbackTimerRef.current);
+                                        setSelectedDonor(null);
+                                        setIsDonorHighlightActive(false);
+                                    }}
+                                    className="text-amber-400 hover:text-white cursor-pointer font-bold leading-none"
+                                    title="Hapus filter donatur"
+                                >
+                                    ×
+                                </button>
+                            </span>
+                        )}
+                    </div>
                     <div className="flex items-center gap-4 text-xs">
                         <div className="flex items-center gap-1.5">
                             <span className="w-3 h-3 rounded-sm bg-amber-500"></span>
@@ -505,8 +635,9 @@ export default function GiftDistributionCard({
                 <div className="h-72 sm:h-80 w-full bg-zinc-950/40 rounded-xl">
                     <ResponsiveContainer width="100%" height="100%">
                         <ComposedChart
-                            data={timeline}
-                            margin={{ top: 10, right: 10, left: -10, bottom: 0 }}
+                            key={timeline.length > 25 ? 'with-brush' : 'without-brush'}
+                            data={chartTimeline}
+                            margin={{ top: chartTopMargin, right: 10, left: -10, bottom: 0 }}
                         >
                             <defs>
                                 <linearGradient id="goldBarGradient" x1="0" y1="0" x2="0" y2="1">
@@ -616,7 +747,87 @@ export default function GiftDistributionCard({
                                 fill="url(#goldBarGradient)"
                                 radius={[4, 4, 0, 0]}
                                 maxBarSize={30}
-                            />
+                                isAnimationActive={false}
+                                shape={(props) => {
+                                    const isDimmed =
+                                        isDonorHighlightActive &&
+                                        selectedDonor &&
+                                        !props.payload?.hasSelectedDonor;
+
+                                    return (
+                                        <Rectangle
+                                            {...props}
+                                            fillOpacity={isDimmed ? 0.15 : 1}
+                                        />
+                                    );
+                                }}
+                            >
+                                <LabelList
+                                    dataKey="snapshotIndex"
+                                    position="top"
+                                    content={(props) => {
+                                        if (!isDonorHighlightActive || !selectedDonor) return null;
+                                        const { x, y, width, value } = props;
+                                        const entry = chartTimeline.find(
+                                            (item) => Number(item.snapshotIndex) === Number(value)
+                                        );
+
+                                        if (!entry?.hasSelectedDonor || !entry.donorGifts?.length) return null;
+
+                                        const items = entry.donorGifts;
+                                        const iconSize = 25;
+                                        const rowGap = 2;
+                                        const totalHeight = items.length * iconSize + (items.length - 1) * rowGap;
+                                        const startY = y - totalHeight - 4;
+                                        const centerX = x + width / 2;
+
+                                        return (
+                                            <g pointerEvents="none">
+                                                {items.map((gift, gIdx) => {
+                                                    const itemY = startY + gIdx * (iconSize + rowGap);
+                                                    const hasCount = gift.count > 1;
+                                                    const imgX = hasCount ? centerX - iconSize + 2 : centerX - iconSize / 2;
+                                                    return (
+                                                        <g key={`${gift.name}-${gIdx}`}>
+                                                            {isValidImageUrl(gift.iconUrl) ? (
+                                                                <image
+                                                                    href={gift.iconUrl}
+                                                                    x={imgX}
+                                                                    y={itemY}
+                                                                    width={iconSize}
+                                                                    height={iconSize}
+                                                                    preserveAspectRatio="xMidYMid meet"
+                                                                />
+                                                            ) : (
+                                                                <text
+                                                                    x={imgX + iconSize / 2}
+                                                                    y={itemY + 13}
+                                                                    textAnchor="middle"
+                                                                    fontSize={12}
+                                                                >
+                                                                    🎁
+                                                                </text>
+                                                            )}
+                                                            {hasCount && (
+                                                                <text
+                                                                    x={imgX + iconSize + 1}
+                                                                    y={itemY + 13}
+                                                                    fill="#fde68a"
+                                                                    fontSize={10}
+                                                                    fontWeight="bold"
+                                                                    style={{ paintOrder: 'stroke', stroke: '#09090b', strokeWidth: 3 }}
+                                                                >
+                                                                    x{gift.count}
+                                                                </text>
+                                                            )}
+                                                        </g>
+                                                    );
+                                                })}
+                                            </g>
+                                        );
+                                    }}
+                                />
+                            </Bar>
 
                             {/* Garis Akumulasi */}
                             <Line
@@ -627,6 +838,7 @@ export default function GiftDistributionCard({
                                 stroke="#10b981"
                                 strokeWidth={2.5}
                                 dot={false}
+                                isAnimationActive={true}
                                 activeDot={{
                                     cursor: 'pointer',
                                     r: 5,
@@ -844,11 +1056,17 @@ export default function GiftDistributionCard({
                                                     rankBadge = `#${idx + 1}`;
 
                                         const gifts = normalizeGifterGifts(gifter.gifts)
+                                        const isSelected = selectedDonor && isDonorMatch(selectedDonor, gifter);
 
                                         return (
                                             <div
                                                 key={gifter.userUuid || idx}
-                                                className="h-15.5 bg-zinc-900/40 hover:bg-zinc-900/80 border border-zinc-800/40 rounded-lg px-2.5 flex items-center justify-between gap-2.5 sm:gap-3 transition"
+                                                onClick={() => handleSelectDonor(gifter)}
+                                                title="Klik untuk menyorot gift donatur ini di grafik"
+                                                className={`h-15.5 border rounded-lg px-2.5 flex items-center justify-between gap-2.5 sm:gap-3 transition cursor-pointer ${isSelected
+                                                    ? 'bg-amber-500/10 border-amber-500/50 hover:bg-amber-500/15'
+                                                    : 'bg-zinc-900/40 hover:bg-zinc-900/80 border-zinc-800/40'
+                                                    }`}
                                             >
                                                 {/* Kolom Kiri: Profil & Peringkat Donatur */}
                                                 <div className="flex items-center gap-2.5 min-w-0 w-32 sm:w-40 md:w-44 shrink-0">
