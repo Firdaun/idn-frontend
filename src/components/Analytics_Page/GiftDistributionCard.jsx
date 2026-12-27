@@ -995,25 +995,28 @@ export default function GiftDistributionCard({
                             ) : <div />}
 
                             {/* Rank 1 (Gold - Taller) */}
-                            <div className="flex flex-col items-center text-center p-3.5 sm:p-4 rounded-xl bg-linear-to-b from-amber-500/15 border border-amber-500/40 shadow-amber-500/10 shadow-xl relative -translate-y-2 group hover:shadow-amber-500/15 duration-300">
-                                <div className="absolute -top-3.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-black text-[11px] font-extrabold flex items-center gap-1">
-                                    <span className='h-4 w-4'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #1
+                            {top1Gifter ? (
+                                <div className="flex flex-col items-center text-center p-3.5 sm:p-4 rounded-xl bg-linear-to-b from-amber-500/15 border border-amber-500/40 shadow-amber-500/10 shadow-xl relative -translate-y-2 group hover:shadow-amber-500/15 duration-300">
+                                    <div className="absolute -top-3.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-black text-[11px] font-extrabold flex items-center gap-1">
+                                        <span className='h-4 w-4'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #1
+                                    </div>
+                                    <div className="mt-1 relative">
+                                        <UserAvatar user={top1Gifter} sizeClass="w-14 h-14 sm:w-16 sm:h-16 text-base" borderClass="shadow-amber-500/30 shadow-lg ring-2 ring-amber-500/30" />
+                                    </div>
+                                    <span className="font-bold text-xs sm:text-sm text-amber-200 mt-2 truncate max-w-full" title={top1Gifter.userName}>
+                                        {top1Gifter.userName}
+                                    </span>
+                                    <div className="text-xs sm:text-sm text-amber-500 font-extrabold mt-0.5 flex items-center justify-center gap-1">
+                                        <img className='w-5' src="https://connect.idn.media/my-account/assets/images/idn-gold/gold-card.svg" alt="GOLD" />
+                                        <span>{Number(top1Gifter.totalGold).toLocaleString('id-ID')}</span>
+                                        <span className="text-[11px] font-normal text-amber-500/80">Gold</span>
+                                    </div>
+                                    <span className="text-[11px] text-zinc-400">
+                                        Rp {top1Gifter.totalIdr.toLocaleString('id-ID')}
+                                    </span>
                                 </div>
-                                <div className="mt-1 relative">
-                                    <UserAvatar user={top1Gifter} sizeClass="w-14 h-14 sm:w-16 sm:h-16 text-base" borderClass="shadow-amber-500/30 shadow-lg ring-2 ring-amber-500/30" />
-                                </div>
-                                <span className="font-bold text-xs sm:text-sm text-amber-200 mt-2 truncate max-w-full" title={top1Gifter.userName}>
-                                    {top1Gifter.userName}
-                                </span>
-                                <div className="text-xs sm:text-sm text-amber-500 font-extrabold mt-0.5 flex items-center justify-center gap-1">
-                                    <img className='w-5' src="https://connect.idn.media/my-account/assets/images/idn-gold/gold-card.svg" alt="GOLD" />
-                                    <span>{Number(top1Gifter.totalGold).toLocaleString('id-ID')}</span>
-                                    <span className="text-[11px] font-normal text-amber-500/80">Gold</span>
-                                </div>
-                                <span className="text-[11px] text-zinc-400">
-                                    Rp {top1Gifter.totalIdr.toLocaleString('id-ID')}
-                                </span>
-                            </div>
+
+                            ) : <div />}
 
                             {/* Rank 3 (Bronze) */}
                             {top3Gifter ? (
@@ -1179,25 +1182,27 @@ export default function GiftDistributionCard({
                             ) : <div />}
 
                             {/* Rank 1 (Gold - Taller) */}
-                            <div className="flex flex-col items-center text-center p-3.5 sm:p-4 rounded-xl bg-linear-to-b from-amber-500/15 border border-amber-500/40 shadow-amber-500/10 shadow-xl relative -translate-y-2 group hover:shadow-amber-500/15 duration-300">
-                                <div className="absolute -top-3.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-zinc-950 text-[11px] font-extrabold flex items-center gap-1">
-                                    <span className='h-4 w-4'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #1
+                            {top3Gift ? (
+                                <div className="flex flex-col items-center text-center p-3.5 sm:p-4 rounded-xl bg-linear-to-b from-amber-500/15 border border-amber-500/40 shadow-amber-500/10 shadow-xl relative -translate-y-2 group hover:shadow-amber-500/15 duration-300">
+                                    <div className="absolute -top-3.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-zinc-950 text-[11px] font-extrabold flex items-center gap-1">
+                                        <span className='h-4 w-4'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #1
+                                    </div>
+                                    <div className="mt-1 relative">
+                                        <GiftItemsProfile user={top1Gift} sizeClass="w-16 h-16 text-base" />
+                                    </div>
+                                    <span className="font-bold text-sm text-amber-200 mt-2 truncate max-w-full" title={top1Gift.giftName}>
+                                        {top1Gift.giftName}
+                                    </span>
+                                    <div className="text-xs sm:text-sm text-amber-500 font-extrabold mt-0.5 flex items-center justify-center gap-1">
+                                        <img loading="lazy" className='w-5' src="https://connect.idn.media/my-account/assets/images/idn-gold/gold-card.svg" alt="GOLD" />
+                                        <span>{Number(top1Gift.totalGold || 0).toLocaleString('id-ID')}</span>
+                                        <span className="text-[11px] font-normal text-amber-500/80">Gold</span>
+                                    </div>
+                                    <span className="text-[11px] text-zinc-400">
+                                        Rp {top1Gift.totalIdr.toLocaleString('id-ID')}
+                                    </span>
                                 </div>
-                                <div className="mt-1 relative">
-                                    <GiftItemsProfile user={top1Gift} sizeClass="w-16 h-16 text-base" />
-                                </div>
-                                <span className="font-bold text-sm text-amber-200 mt-2 truncate max-w-full" title={top1Gift.giftName}>
-                                    {top1Gift.giftName}
-                                </span>
-                                <div className="text-xs sm:text-sm text-amber-500 font-extrabold mt-0.5 flex items-center justify-center gap-1">
-                                    <img loading="lazy" className='w-5' src="https://connect.idn.media/my-account/assets/images/idn-gold/gold-card.svg" alt="GOLD" />
-                                    <span>{Number(top1Gift.totalGold || 0).toLocaleString('id-ID')}</span>
-                                    <span className="text-[11px] font-normal text-amber-500/80">Gold</span>
-                                </div>
-                                <span className="text-[11px] text-zinc-400">
-                                    Rp {top1Gift.totalIdr.toLocaleString('id-ID')}
-                                </span>
-                            </div>
+                            ) : <div />}
 
                             {/* Rank 3 (purple) */}
                             {top3Gift ? (
