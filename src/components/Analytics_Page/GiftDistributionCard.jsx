@@ -637,7 +637,7 @@ export default function GiftDistributionCard({
                         <ComposedChart
                             key={timeline.length > 25 ? 'with-brush' : 'without-brush'}
                             data={chartTimeline}
-                            margin={{ top: chartTopMargin, right: 10, left: -10, bottom: 0 }}
+                            margin={{ top: chartTopMargin, right: 0, left: 0, bottom: 0 }}
                         >
                             <defs>
                                 <linearGradient id="goldBarGradient" x1="0" y1="0" x2="0" y2="1">
@@ -647,6 +647,7 @@ export default function GiftDistributionCard({
                             </defs>
                             <XAxis
                                 dataKey="timestamp"
+                                scale="point"
                                 tick={{ fill: '#a1a1aa', fontSize: 11 }}
                                 stroke="#27272a"
                                 tickFormatter={formatAxisTime}
@@ -710,27 +711,38 @@ export default function GiftDistributionCard({
                                                         Gift Masuk ({data.gifters.length}):
                                                     </span>
                                                     <div className="space-y-1.5 pr-1">
-                                                        {sortedItems.map((g, idx) => (
-                                                            <div key={idx} className="flex items-center justify-between gap-2">
-                                                                <div className="flex items-center gap-1.5 min-w-0">
-                                                                    {g.giftIconUrl ? (
-                                                                        <img
-                                                                            src={g.giftIconUrl}
-                                                                            alt={g.giftName}
-                                                                            className="w-4 h-4 object-contain shrink-0"
-                                                                        />
-                                                                    ) : (
-                                                                        <span>🎁</span>
-                                                                    )}
-                                                                    <span className="text-zinc-200 truncate">
-                                                                        {g.userName}
+                                                        {sortedItems.map((g, idx) => {
+                                                            const isSelected = Boolean(
+                                                                isDonorHighlightActive &&
+                                                                selectedDonor &&
+                                                                isDonorMatch(g, selectedDonor)
+                                                            );
+                                                            const isDimmed =
+                                                                isDonorHighlightActive &&
+                                                                selectedDonor &&
+                                                                !isSelected;
+                                                            return (
+                                                                <div key={idx} className="flex items-center justify-between gap-2">
+                                                                    <div className="flex items-center gap-1.5 min-w-0">
+                                                                        {g.giftIconUrl ? (
+                                                                            <img
+                                                                                src={g.giftIconUrl}
+                                                                                alt={g.giftName}
+                                                                                className={`w-4 h-4 object-contain shrink-0 ${isSelected ? 'opacity-100' : isDimmed ? 'opacity-30' : 'opacity-100'}`}
+                                                                            />
+                                                                        ) : (
+                                                                            <span>🎁</span>
+                                                                        )}
+                                                                        <span className={`${isSelected ? 'text-zinc-200' : isDimmed ? 'text-zinc-200 opacity-40' : 'text-zinc-200'}`}>
+                                                                            {g.userName}
+                                                                        </span>
+                                                                    </div>
+                                                                    <span className={`text-amber-400 font-semibold shrink-0 ${isSelected ? 'opacity-100' : isDimmed ? 'opacity-30' : 'opacity-100'}`}>
+                                                                        +{g.gold}g
                                                                     </span>
                                                                 </div>
-                                                                <span className="text-amber-400 font-semibold shrink-0">
-                                                                    +{g.gold}g
-                                                                </span>
-                                                            </div>
-                                                        ))}
+                                                            )
+                                                        })}
                                                     </div>
                                                 </div>
                                             )}
