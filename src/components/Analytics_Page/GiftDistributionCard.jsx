@@ -273,7 +273,7 @@ export default function GiftDistributionCard({
     const lastTimelineIndex = Math.max(0, chartTimeline.length - 1);
     const visibleStartIndex = Math.min(Math.max(0, brushRange?.startIndex ?? 0), lastTimelineIndex);
     const visibleEndIndex = Math.min(Math.max(visibleStartIndex, brushRange?.endIndex ?? lastTimelineIndex), lastTimelineIndex);
-    const visiblePointCount = chartTimeline.length > 0 ? visibleEndIndex - visibleStartIndex + 1: 0;
+    const visiblePointCount = chartTimeline.length > 0 ? visibleEndIndex - visibleStartIndex + 1 : 0;
 
     const giftLabelsBySnapshotIndex = useMemo(() => {
         const labels = new Map();
@@ -285,7 +285,7 @@ export default function GiftDistributionCard({
                 ? snapshotIndex
                 : index;
         };
-        
+
         chartTimeline.forEach((entry, index) => {
             const key = getSnapshotKey(entry, index);
 
@@ -294,9 +294,9 @@ export default function GiftDistributionCard({
                 (entry.donorGifts || []).map(gift => ({ ...gift }))
             );
         });
-        
-        if (!selectedDonor || !isDonorHighlightActive || visiblePointCount <= DONOR_GIFT_DETAIL_POINT_THRESHOLD ) {
-            return labels;   
+
+        if (!selectedDonor || !isDonorHighlightActive || visiblePointCount <= DONOR_GIFT_DETAIL_POINT_THRESHOLD) {
+            return labels;
         }
 
         const visibleEntries = chartTimeline.slice(
@@ -306,7 +306,7 @@ export default function GiftDistributionCard({
 
         visibleEntries.forEach((entry, offset) => {
             const index = visibleStartIndex + offset;
-            
+
             labels.set(getSnapshotKey(entry, index), []);
         });
 
@@ -316,7 +316,7 @@ export default function GiftDistributionCard({
             const index = visibleStartIndex + offset;
             const snapshotKey = getSnapshotKey(entry, index);
             const timestampMs = entry.timestamp;
-            
+
             (entry.donorGifts || []).forEach(gift => {
                 const giftKey = String(gift.name || 'Gift').trim().toLowerCase();
 
@@ -331,14 +331,14 @@ export default function GiftDistributionCard({
                 });
             });
         });
-        
+
         const addGift = (snapshotKey, gift) => {
             const current = labels.get(snapshotKey) || [];
-            
+
             current.push(gift);
             labels.set(snapshotKey, current);
         };
-        
+
         for (const occurrences of occurrencesByGift.values()) {
             occurrences.sort(
                 (a, b) => a.timestampMs - b.timestampMs
