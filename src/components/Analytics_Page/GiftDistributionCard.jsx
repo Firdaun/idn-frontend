@@ -72,7 +72,13 @@ function useScrollThumbs() {
 
     return { containerRef, vThumbRef, hThumbRef, onScroll: update, refresh: update };
 }
+
+const DONOR_GIFT_GROUP_MAX_GAP_MS = 60 * 1000;
+const DONOR_GIFT_GROUP_MAX_SPAN_MS = 121 * 1000;
+const DONOR_GIFT_DETAIL_POINT_THRESHOLD = 30;
+
 const IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'avif'];
+
 function isValidImageUrl(url) {
     if (!url || typeof url !== 'string') return false;
 
@@ -155,6 +161,7 @@ export default function GiftDistributionCard({
         topGift.refresh();
     }, [giftData]);
 
+    const [brushRange, setBrushRange] = useState(null);
     const [selectedDonor, setSelectedDonor] = useState(null);
     const [isDonorHighlightActive, setIsDonorHighlightActive] = useState(false);
     const chartSectionRef = useRef(null);
@@ -163,6 +170,7 @@ export default function GiftDistributionCard({
     useEffect(() => {
         setSelectedDonor(null);
         setIsDonorHighlightActive(false);
+        setBrushRange(null);
     }, [giftData]);
 
     useEffect(() => () => clearTimeout(scrollFallbackTimerRef.current), []);
@@ -261,6 +269,158 @@ export default function GiftDistributionCard({
         const list = selectedSnapshot?.payload?.gifters ?? [];
         return [...list].sort((a, b) => b.gold - a.gold);
     }, [selectedSnapshot]);
+
+    const lastTimelineIndex = Math.max(0, chartTimeline.length - 1);
+    const visibleStartIndex = Math.min(Math.max(0, brushRange?.startIndex ?? 0), lastTimelineIndex);
+    const visibleEndIndex = Math.min(Math.max(visibleStartIndex, brushRange?.endIndex ?? lastTimelineIndex), lastTimelineIndex);
+    const visiblePointCount = chartTimeline.length > 0 ? visibleEndIndex - visibleStartIndex + 1: 0;
+
+    const giftLabelsBySnapshotIndex = useMemo(() => {
+        const labels = new Map();
+
+        const getSnapshotKey = (entry, index) => {
+            const snapshotIndex = Number(entry.snapshotIndex);
+
+            return Number.isFinite(snapshotIndex)
+                ? snapshotIndex
+                : index;
+        };
+        
+        chartTimeline.forEach((entry, index) => {
+            const key = getSnapshotKey(entry, index);
+
+            labels.set(
+                key,
+                (entry.donorGifts || []).map(gift => ({ ...gift }))
+            );
+        });
+        
+        if (!selectedDonor || !isDonorHighlightActive || visiblePointCount <= DONOR_GIFT_DETAIL_POINT_THRESHOLD ) {
+            return labels;   
+        }
+
+        const visibleEntries = chartTimeline.slice(
+            visibleStartIndex,
+            visibleEndIndex + 1
+        );
+
+        visibleEntries.forEach((entry, offset) => {
+            const index = visibleStartIndex + offset;
+            
+            labels.set(getSnapshotKey(entry, index), []);
+        });
+
+        const occurrencesByGift = new Map();
+
+        visibleEntries.forEach((entry, offset) => {
+            const index = visibleStartIndex + offset;
+            const snapshotKey = getSnapshotKey(entry, index);
+            const timestampMs = entry.timestamp;
+            
+            (entry.donorGifts || []).forEach(gift => {
+                const giftKey = String(gift.name || 'Gift').trim().toLowerCase();
+
+                if (!occurrencesByGift.has(giftKey)) {
+                    occurrencesByGift.set(giftKey, []);
+                }
+
+                occurrencesByGift.get(giftKey).push({
+                    gift,
+                    snapshotKey,
+                    timestampMs
+                });
+            });
+        });
+        
+        const addGift = (snapshotKey, gift) => {
+            const current = labels.get(snapshotKey) || [];
+            
+            current.push(gift);
+            labels.set(snapshotKey, current);
+        };
+        
+        for (const occurrences of occurrencesByGift.values()) {
+            occurrences.sort(
+                (a, b) => a.timestampMs - b.timestampMs
+            );
+
+            let group = [];
+
+            const flushGroup = () => {
+                if (group.length === 0) return;
+
+                // Gunakan titik tengah sebagai lokasi ikon
+                const middle = group[Math.floor((group.length - 1) / 2)];
+                // console.log('middle', middle)
+                // console.log(Math.floor((group.length - 1) / 2))
+
+                const mergedGift = {
+                    ...middle.gift,
+
+                    // Total jumlah gift dari seluruh interval
+                    count: group.reduce((total, item) => total + Math.max(1, Number(item.gift.count) || 1), 0),
+
+                    // Gunakan URL ikon yang tersedia
+                    iconUrl: group.find(item => item.gift.iconUrl)?.gift.iconUrl || middle.gift.iconUrl || '',
+
+                    totalGold: group.reduce(
+                        (total, item) =>
+                            total + Number(item.gift.totalGold || 0),
+                        0
+                    ),
+
+                    totalIdr: group.reduce(
+                        (total, item) =>
+                            total + Number(item.gift.totalIdr || 0),
+                        0
+                    )
+                };
+                // console.log('labels.values()', labels.values());
+                addGift(middle.snapshotKey, mergedGift);
+
+                group = [];
+            };
+
+            for (const occurrence of occurrences) {
+                // Jika timestamp tidak valid, jangan gabungkan
+                if (!Number.isFinite(occurrence.timestampMs)) {
+                    flushGroup();
+
+                    addGift(
+                        occurrence.snapshotKey,
+                        { ...occurrence.gift }
+                    );
+                    continue;
+                }
+
+                if (group.length === 0) {
+                    group.push(occurrence);
+                    continue;
+                }
+
+                const firstTime = group[0].timestampMs;
+                const previousTime = group[group.length - 1].timestampMs;
+
+                const gap = occurrence.timestampMs - previousTime;
+                const span = occurrence.timestampMs - firstTime;
+
+                const canMerge =
+                    gap <= DONOR_GIFT_GROUP_MAX_GAP_MS &&
+                    span <= DONOR_GIFT_GROUP_MAX_SPAN_MS;
+
+                if (canMerge) {
+                    group.push(occurrence);
+                } else {
+                    flushGroup();
+                    group.push(occurrence);
+                }
+            }
+
+            flushGroup();
+        }
+
+        return labels;
+    }, [chartTimeline, selectedDonor, isDonorHighlightActive, visibleStartIndex, visibleEndIndex, visiblePointCount]);
 
     // Format Rupiah
     const formatIdr = (val) => {
@@ -780,13 +940,9 @@ export default function GiftDistributionCard({
                                     content={(props) => {
                                         if (!isDonorHighlightActive || !selectedDonor) return null;
                                         const { x, y, width, value } = props;
-                                        const entry = chartTimeline.find(
-                                            (item) => Number(item.snapshotIndex) === Number(value)
-                                        );
 
-                                        if (!entry?.hasSelectedDonor || !entry.donorGifts?.length) return null;
-
-                                        const items = entry.donorGifts;
+                                        const items = giftLabelsBySnapshotIndex.get(Number(value)) || [];
+                                        if (items.length === 0) return null;
                                         const iconSize = 25;
                                         const rowGap = 2;
                                         const totalHeight = items.length * iconSize + (items.length - 1) * rowGap;
@@ -869,6 +1025,18 @@ export default function GiftDistributionCard({
                                     fill="#18181b"
                                     travellerWidth={8}
                                     className="text-xs"
+                                    onChange={(range) => {
+                                        if (
+                                            Number.isInteger(range?.startIndex) &&
+                                            Number.isInteger(range?.endIndex)
+                                        ) {
+                                            setBrushRange({
+                                                startIndex: range.startIndex,
+                                                endIndex: range.endIndex
+                                            });
+                                        }
+
+                                    }}
                                 />
                             )}
                         </ComposedChart>
