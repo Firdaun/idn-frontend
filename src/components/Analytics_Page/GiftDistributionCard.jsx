@@ -164,8 +164,38 @@ export default function GiftDistributionCard({
     const [brushRange, setBrushRange] = useState(null);
     const [selectedDonor, setSelectedDonor] = useState(null);
     const [isDonorHighlightActive, setIsDonorHighlightActive] = useState(false);
+    const brushTimerRef = useRef(null);
     const chartSectionRef = useRef(null);
     const scrollFallbackTimerRef = useRef(null);
+
+    const handleBrushChange = (range) => {
+        if (
+            !Number.isInteger(range?.startIndex) ||
+            !Number.isInteger(range?.endIndex)
+        ) {
+            return;
+        }
+
+        const nextRange = {
+            startIndex: range.startIndex,
+            endIndex: range.endIndex
+        };
+
+        clearTimeout(brushTimerRef.current);
+
+        brushTimerRef.current = setTimeout(() => {
+            setBrushRange(prev => {
+                if (
+                    prev?.startIndex === nextRange.startIndex &&
+                    prev?.endIndex === nextRange.endIndex
+                ) {
+                    return prev;
+                }
+
+                return nextRange;
+            });
+        }, 150);
+    };
 
     useEffect(() => {
         setSelectedDonor(null);
@@ -173,7 +203,10 @@ export default function GiftDistributionCard({
         setBrushRange(null);
     }, [giftData]);
 
-    useEffect(() => () => clearTimeout(scrollFallbackTimerRef.current), []);
+    useEffect(() => () => {
+        clearTimeout(scrollFallbackTimerRef.current);
+        clearTimeout(brushTimerRef.current);
+    }, []);
 
     const isDonorMatch = (entry, donor) => {
         if (!entry || !donor) return false;
@@ -1025,18 +1058,7 @@ export default function GiftDistributionCard({
                                     fill="#18181b"
                                     travellerWidth={8}
                                     className="text-xs"
-                                    onChange={(range) => {
-                                        if (
-                                            Number.isInteger(range?.startIndex) &&
-                                            Number.isInteger(range?.endIndex)
-                                        ) {
-                                            setBrushRange({
-                                                startIndex: range.startIndex,
-                                                endIndex: range.endIndex
-                                            });
-                                        }
-
-                                    }}
+                                    onChange={handleBrushChange}
                                 />
                             )}
                         </ComposedChart>
