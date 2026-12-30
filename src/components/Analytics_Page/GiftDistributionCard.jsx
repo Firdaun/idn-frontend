@@ -194,7 +194,7 @@ export default function GiftDistributionCard({
 
                 return nextRange;
             });
-        }, 150);
+        }, 500);
     };
 
     useEffect(() => {
