@@ -3,15 +3,6 @@ import { ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis, CartesianG
 import { UserAvatar, GiftItemsProfile } from './UserAvatar';
 import { formatAxisTime, formatAxisTimeSecond } from '../../../utils/analyticsHelpers';
 
-const getWordColor = (idx) => {
-    if (idx === 0) return '#f59e0b';
-    if (idx === 1) return '#3b82f6';
-    if (idx === 2) return '#a855f7';
-    if (idx < 10) return '#06b6d4';
-    if (idx < 25) return '#14b8a6';
-    return '#e2e8f0';
-};
-
 const getUserNameColor = (idx) => {
     if (idx === 0) return '#fde68a';
     if (idx === 1) return '#bfdbfe';
@@ -73,9 +64,8 @@ function useScrollThumbs() {
     return { containerRef, vThumbRef, hThumbRef, onScroll: update, refresh: update };
 }
 
-const DONOR_GIFT_GROUP_MAX_GAP_MS = 60 * 1000;
-const DONOR_GIFT_GROUP_MAX_SPAN_MS = 121 * 1000;
-const DONOR_GIFT_DETAIL_POINT_THRESHOLD = 30;
+const DONOR_GIFT_MIN_SPACING_PX = 50;
+const CHART_Y_AXES_WIDTH_PX = 120;
 
 const IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'avif'];
 
@@ -153,6 +143,28 @@ export default function GiftDistributionCard({
     const [selectedSnapshot, setSelectedSnapshot] = useState(null)
     const [expandedGifts, setExpandedGift] = useState(new Set());
 
+    const [chartWidth, setChartWidth] = useState(0);
+    const chartContainerRef = useRef(null);
+
+    useEffect(() => {
+        const element = chartContainerRef.current;
+        if (!element) return;
+
+        const observer = new ResizeObserver((entries) => {
+            const nextWidth = Math.round(
+                entries[0].contentRect.width
+            );
+
+            setChartWidth((prev) =>
+                prev === nextWidth ? prev : nextWidth
+            );
+        });
+
+        observer.observe(element);
+
+        return () => observer.disconnect();
+    }, [isLoading, isLive]);
+
     const topDonor = useScrollThumbs();
     const topGift = useScrollThumbs();
 
@@ -194,7 +206,7 @@ export default function GiftDistributionCard({
 
                 return nextRange;
             });
-        }, 500);
+        }, 300);
     };
 
     useEffect(() => {
@@ -308,6 +320,15 @@ export default function GiftDistributionCard({
     const visibleEndIndex = Math.min(Math.max(visibleStartIndex, brushRange?.endIndex ?? lastTimelineIndex), lastTimelineIndex);
     const visiblePointCount = chartTimeline.length > 0 ? visibleEndIndex - visibleStartIndex + 1 : 0;
 
+    const chartPlotWidth = Math.max(
+        0,
+        chartWidth - CHART_Y_AXES_WIDTH_PX
+    );
+
+    const pointSpacing = visiblePointCount > 0
+        ? chartPlotWidth / visiblePointCount
+        : 0;
+
     const giftLabelsBySnapshotIndex = useMemo(() => {
         const labels = new Map();
 
@@ -328,7 +349,12 @@ export default function GiftDistributionCard({
             );
         });
 
-        if (!selectedDonor || !isDonorHighlightActive || visiblePointCount <= DONOR_GIFT_DETAIL_POINT_THRESHOLD) {
+        if (
+            !selectedDonor ||
+            !isDonorHighlightActive ||
+            pointSpacing <= 0 ||
+            pointSpacing >= DONOR_GIFT_MIN_SPACING_PX
+        ) {
             return labels;
         }
 
@@ -348,7 +374,6 @@ export default function GiftDistributionCard({
         visibleEntries.forEach((entry, offset) => {
             const index = visibleStartIndex + offset;
             const snapshotKey = getSnapshotKey(entry, index);
-            const timestampMs = entry.timestamp;
 
             (entry.donorGifts || []).forEach(gift => {
                 const giftKey = String(gift.name || 'Gift').trim().toLowerCase();
@@ -360,7 +385,7 @@ export default function GiftDistributionCard({
                 occurrencesByGift.get(giftKey).push({
                     gift,
                     snapshotKey,
-                    timestampMs
+                    index
                 });
             });
         });
@@ -374,7 +399,7 @@ export default function GiftDistributionCard({
 
         for (const occurrences of occurrencesByGift.values()) {
             occurrences.sort(
-                (a, b) => a.timestampMs - b.timestampMs
+                (a, b) => a.index - b.index
             );
 
             let group = [];
@@ -384,8 +409,6 @@ export default function GiftDistributionCard({
 
                 // Gunakan titik tengah sebagai lokasi ikon
                 const middle = group[Math.floor((group.length - 1) / 2)];
-                // console.log('middle', middle)
-                // console.log(Math.floor((group.length - 1) / 2))
 
                 const mergedGift = {
                     ...middle.gift,
@@ -408,38 +431,27 @@ export default function GiftDistributionCard({
                         0
                     )
                 };
-                // console.log('labels.values()', labels.values());
+
                 addGift(middle.snapshotKey, mergedGift);
 
                 group = [];
             };
 
             for (const occurrence of occurrences) {
-                // Jika timestamp tidak valid, jangan gabungkan
-                if (!Number.isFinite(occurrence.timestampMs)) {
-                    flushGroup();
-
-                    addGift(
-                        occurrence.snapshotKey,
-                        { ...occurrence.gift }
-                    );
-                    continue;
-                }
-
                 if (group.length === 0) {
                     group.push(occurrence);
                     continue;
                 }
 
-                const firstTime = group[0].timestampMs;
-                const previousTime = group[group.length - 1].timestampMs;
+                const firstIndex = group[0].index;
+                const previousIndex = group[group.length - 1].index;
 
-                const gap = occurrence.timestampMs - previousTime;
-                const span = occurrence.timestampMs - firstTime;
+                const gapPx = (occurrence.index - previousIndex) * pointSpacing;
+                const spanPx = (occurrence.index - firstIndex) * pointSpacing;
 
                 const canMerge =
-                    gap <= DONOR_GIFT_GROUP_MAX_GAP_MS &&
-                    span <= DONOR_GIFT_GROUP_MAX_SPAN_MS;
+                    gapPx < DONOR_GIFT_MIN_SPACING_PX &&
+                    spanPx < DONOR_GIFT_MIN_SPACING_PX;
 
                 if (canMerge) {
                     group.push(occurrence);
@@ -453,7 +465,7 @@ export default function GiftDistributionCard({
         }
 
         return labels;
-    }, [chartTimeline, selectedDonor, isDonorHighlightActive, visibleStartIndex, visibleEndIndex, visiblePointCount]);
+    }, [chartTimeline, selectedDonor, isDonorHighlightActive, visibleStartIndex, visibleEndIndex, visiblePointCount, pointSpacing]);
 
     // Format Rupiah
     const formatIdr = (val) => {
@@ -825,7 +837,7 @@ export default function GiftDistributionCard({
                     </div>
                 </div>
 
-                <div className="h-72 sm:h-80 w-full bg-zinc-950/40 rounded-xl">
+                <div ref={chartContainerRef} className="h-72 sm:h-80 w-full bg-zinc-950/40 rounded-xl">
                     <ResponsiveContainer width="100%" height="100%">
                         <ComposedChart
                             key={timeline.length > 25 ? 'with-brush' : 'without-brush'}
