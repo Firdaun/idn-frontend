@@ -64,8 +64,16 @@ function useScrollThumbs() {
     return { containerRef, vThumbRef, hThumbRef, onScroll: update, refresh: update };
 }
 
-const DONOR_GIFT_MIN_SPACING_PX = 50;
+const DONOR_GIFT_MIN_SPACING_PX = 40;
 const CHART_Y_AXES_WIDTH_PX = 120;
+
+function isInsideRechartsBrush(target) {
+    return (
+        typeof Element !== 'undefined' &&
+        target instanceof Element &&
+        Boolean(target.closest('.recharts-brush'))
+    );
+}
 
 function isValidImageUrl(url) {
     if (typeof url !== 'string' || !url.trim()) return false;
@@ -159,6 +167,40 @@ export default function GiftDistributionCard({
 
     const [chartWidth, setChartWidth] = useState(0);
     const chartContainerRef = useRef(null);
+
+    const [isBrushInteraction, setIsBrushInteraction] = useState(false);
+    const isBrushDraggingRef = useRef(false);
+
+    const handleChartMouseDownCapture = (event) => {
+        const isBrush = isInsideRechartsBrush(event.target);
+
+        isBrushDraggingRef.current = isBrush;
+        if (isBrush) {
+            setIsBrushInteraction(true)
+        }
+    };
+
+    const handleChartMouseMoveCapture = (event) => {
+        const isBrush = isInsideRechartsBrush(event.target);
+        const shouldSuppress = isBrush || isBrushDraggingRef.current
+        setIsBrushInteraction(shouldSuppress);
+    };
+
+    useEffect(() => {
+        const handleWindowMouseUp = (event) => {
+            isBrushDraggingRef.current = false;
+
+            setIsBrushInteraction(
+                isInsideRechartsBrush(event.target)
+            )
+        };
+
+        window.addEventListener('mouseup', handleWindowMouseUp);
+
+        return () => {
+            window.removeEventListener('mouseup', handleWindowMouseUp);
+        };
+    }, []);
 
     useEffect(() => {
         const element = chartContainerRef.current;
@@ -818,7 +860,7 @@ export default function GiftDistributionCard({
                     </div>
                 </div>
 
-                <div ref={chartContainerRef} className="h-116.25 w-full bg-zinc-950/40 rounded-xl">
+                <div ref={chartContainerRef} onMouseDownCapture={handleChartMouseDownCapture} onMouseMoveCapture={handleChartMouseMoveCapture} className="h-116.25 w-full bg-zinc-950/40 rounded-xl">
                     <ResponsiveContainer width="100%" height="100%">
                         <ComposedChart
                             key={timeline.length > 25 ? 'with-brush' : 'without-brush'}
@@ -859,9 +901,9 @@ export default function GiftDistributionCard({
                             <Tooltip
                                 isAnimationActive={false}
                                 offset={15}
-                                cursor={{ stroke: '#3f3f46', strokeWidth: 1, strokeDasharray: '3 3' }}
+                                cursor={isBrushInteraction ? false : { stroke: '#3f3f46', strokeWidth: 1, strokeDasharray: '3 3' }}
                                 content={({ active, payload, label }) => {
-                                    if (!active || !payload || !payload.length) return null;
+                                    if (isBrushInteraction || !active || !payload || !payload.length) return null;
                                     const data = payload[0].payload;
                                     const sortedItems = [...data.gifters].sort((a, b) => Number(b.gold || 0) - Number(a.gold || 0))
 
@@ -1033,7 +1075,7 @@ export default function GiftDistributionCard({
                                 strokeWidth={2.5}
                                 dot={false}
                                 isAnimationActive={true}
-                                activeDot={{
+                                activeDot={isBrushInteraction ? false : {
                                     cursor: 'pointer',
                                     r: 5,
                                     fill: '#10b981',
