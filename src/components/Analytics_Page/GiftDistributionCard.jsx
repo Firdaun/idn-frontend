@@ -67,18 +67,32 @@ function useScrollThumbs() {
 const DONOR_GIFT_MIN_SPACING_PX = 50;
 const CHART_Y_AXES_WIDTH_PX = 120;
 
-const IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'avif'];
-
 function isValidImageUrl(url) {
-    if (!url || typeof url !== 'string') return false;
+    if (typeof url !== 'string' || !url.trim()) return false;
 
     try {
-        const { pathname } = new URL(url);
-        const ext = pathname.split('.').pop()?.toLowerCase();
-        return IMAGE_EXTENSIONS.includes(ext);
+        const parsed = new URL(url);
+
+        return (
+            parsed.protocol === 'http:' ||
+            parsed.protocol === 'https:'
+        );
     } catch {
         return false;
     }
+}
+
+function getSnapshotKey(entry, index) {
+    const value = entry?.snapshotIndex;
+
+    return (
+        value !== null &&
+        value !== undefined &&
+        value !== '' &&
+        Number.isFinite(Number(value))
+    )
+        ? Number(value)
+        : index;
 }
 
 function normalizeGifterGifts(rawGifts) {
@@ -332,14 +346,6 @@ export default function GiftDistributionCard({
     const giftLabelsBySnapshotIndex = useMemo(() => {
         const labels = new Map();
 
-        const getSnapshotKey = (entry, index) => {
-            const snapshotIndex = Number(entry.snapshotIndex);
-
-            return Number.isFinite(snapshotIndex)
-                ? snapshotIndex
-                : index;
-        };
-
         chartTimeline.forEach((entry, index) => {
             const key = getSnapshotKey(entry, index);
 
@@ -406,30 +412,14 @@ export default function GiftDistributionCard({
 
             const flushGroup = () => {
                 if (group.length === 0) return;
-
-                // Gunakan titik tengah sebagai lokasi ikon
                 const middle = group[Math.floor((group.length - 1) / 2)];
 
                 const mergedGift = {
                     ...middle.gift,
-
-                    // Total jumlah gift dari seluruh interval
                     count: group.reduce((total, item) => total + Math.max(1, Number(item.gift.count) || 1), 0),
-
-                    // Gunakan URL ikon yang tersedia
                     iconUrl: group.find(item => item.gift.iconUrl)?.gift.iconUrl || middle.gift.iconUrl || '',
-
-                    totalGold: group.reduce(
-                        (total, item) =>
-                            total + Number(item.gift.totalGold || 0),
-                        0
-                    ),
-
-                    totalIdr: group.reduce(
-                        (total, item) =>
-                            total + Number(item.gift.totalIdr || 0),
-                        0
-                    )
+                    totalGold: group.reduce((total, item) => total + Number(item.gift.totalGold || 0), 0),
+                    totalIdr: group.reduce((total, item) => total + Number(item.gift.totalIdr || 0), 0)
                 };
 
                 addGift(middle.snapshotKey, mergedGift);
@@ -544,15 +534,6 @@ export default function GiftDistributionCard({
         );
     }
 
-    const maxDonorGiftRows = chartTimeline.reduce(
-        (max, item) => Math.max(max, item.donorGifts?.length ?? 0),
-        0
-    );
-
-    const chartTopMargin =
-        isDonorHighlightActive && selectedDonor
-            ? Math.max(10, maxDonorGiftRows * 27 + 14)
-            : 10;
     const {
         totalGold = 0,
         totalIdr = 0,
@@ -800,7 +781,7 @@ export default function GiftDistributionCard({
             )}
 
             {/* Grafik Time-Series: Lonjakan Donasi (Bar) & Akumulasi (Line) */}
-            <div ref={chartSectionRef} className="space-y-3 scroll-mt-24">
+            <div ref={chartSectionRef} className="scroll-mt-24">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-sm font-semibold text-zinc-200 flex items-center gap-1.5">
@@ -837,12 +818,12 @@ export default function GiftDistributionCard({
                     </div>
                 </div>
 
-                <div ref={chartContainerRef} className="h-72 sm:h-80 w-full bg-zinc-950/40 rounded-xl">
+                <div ref={chartContainerRef} className="h-116.25 w-full bg-zinc-950/40 rounded-xl">
                     <ResponsiveContainer width="100%" height="100%">
                         <ComposedChart
                             key={timeline.length > 25 ? 'with-brush' : 'without-brush'}
                             data={chartTimeline}
-                            margin={{ top: chartTopMargin, right: 0, left: 0, bottom: 0 }}
+                            margin={{ top: 100, right: 0, left: 0, bottom: 0 }}
                         >
                             <defs>
                                 <linearGradient id="goldBarGradient" x1="0" y1="0" x2="0" y2="1">
@@ -989,7 +970,7 @@ export default function GiftDistributionCard({
                                         const items = giftLabelsBySnapshotIndex.get(Number(value)) || [];
                                         if (items.length === 0) return null;
                                         const iconSize = 25;
-                                        const rowGap = 2;
+                                        const rowGap = 0;
                                         const totalHeight = items.length * iconSize + (items.length - 1) * rowGap;
                                         const startY = y - totalHeight - 4;
                                         const centerX = x + width / 2;
