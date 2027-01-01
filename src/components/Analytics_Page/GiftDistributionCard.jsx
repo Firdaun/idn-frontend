@@ -162,6 +162,7 @@ export default function GiftDistributionCard({
     isLive = false,
     streamerName = ''
 }) {
+    const [previewAvatar, setPreviewAvatar] = useState(null);
     const [selectedSnapshot, setSelectedSnapshot] = useState(null)
     const [expandedGifts, setExpandedGift] = useState(new Set());
 
@@ -220,6 +221,15 @@ export default function GiftDistributionCard({
 
         return () => observer.disconnect();
     }, [isLoading, isLive]);
+
+    useEffect(() => {
+        if (!previewAvatar) return;
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape') setPreviewAvatar(null);
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [previewAvatar]);
 
     const topDonor = useScrollThumbs();
     const topGift = useScrollThumbs();
@@ -1215,7 +1225,19 @@ export default function GiftDistributionCard({
                                         <span className='h-4 w-4'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #2
                                     </div>
                                     <div className="mt-1">
-                                        <UserAvatar user={top2Gifter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-blue-500/30 shadow-lg ring-2 ring-blue-500/30" />
+                                        <button type='button' onClick={() => {
+                                            if (top2Gifter?.userAvatar) {
+                                                setPreviewAvatar({
+                                                    url: top2Gifter.userAvatar,
+                                                    name: top2Gifter.userName
+                                                })
+                                            }
+                                        }}
+                                            className={`rounded-full ${top2Gifter?.userAvatar ? 'cursor-pointer hover:scale-105 transition-transform' : 'cursor-default'}`}
+                                            title={top2Gifter?.userAvatar ? 'Lihat foto profil' : undefined}>
+
+                                            <UserAvatar user={top2Gifter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-blue-500/30 shadow-lg ring-2 ring-blue-500/30" />
+                                        </button>
                                     </div>
                                     <span className="font-semibold text-xs sm:text-sm text-blue-200 mt-2 truncate max-w-full" title={top2Gifter.userName}>
                                         {top2Gifter.userName}
@@ -1238,7 +1260,18 @@ export default function GiftDistributionCard({
                                         <span className='h-4 w-4'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #1
                                     </div>
                                     <div className="mt-1 relative">
-                                        <UserAvatar user={top1Gifter} sizeClass="w-14 h-14 sm:w-16 sm:h-16 text-base" borderClass="shadow-amber-500/30 shadow-lg ring-2 ring-amber-500/30" />
+                                        <button type='button' onClick={() => {
+                                            if (top1Gifter?.userAvatar) {
+                                                setPreviewAvatar({
+                                                    url: top1Gifter.userAvatar,
+                                                    name: top1Gifter.userName
+                                                })
+                                            }
+                                        }}
+                                            className={`rounded-full ${top1Gifter?.userAvatar ? 'cursor-pointer hover:scale-105 transition-transform' : 'cursor-default'}`}
+                                            title={top1Gifter?.userAvatar ? 'Lihat foto profil' : undefined}>
+                                            <UserAvatar user={top1Gifter} sizeClass="w-14 h-14 sm:w-16 sm:h-16 text-base" borderClass="shadow-amber-500/30 shadow-lg ring-2 ring-amber-500/30" />
+                                        </button>
                                     </div>
                                     <span className="font-bold text-xs sm:text-sm text-amber-200 mt-2 truncate max-w-full" title={top1Gifter.userName}>
                                         {top1Gifter.userName}
@@ -1262,7 +1295,18 @@ export default function GiftDistributionCard({
                                         <span className='h-4 w-4'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #3
                                     </div>
                                     <div className="mt-1">
-                                        <UserAvatar user={top3Gifter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-purple-500/30 shadow-lg ring-2 ring-purple-500/30" />
+                                        <button type='button' onClick={() => {
+                                            if (top3Gifter?.userAvatar) {
+                                                setPreviewAvatar({
+                                                    url: top3Gifter.userAvatar,
+                                                    name: top3Gifter.userName
+                                                })
+                                            }
+                                        }}
+                                            className={`rounded-full ${top3Gifter?.userAvatar ? 'cursor-pointer hover:scale-105 transition-transform' : 'cursor-default'}`}
+                                            title={top3Gifter?.userAvatar ? 'Lihat foto profil' : undefined}>
+                                            <UserAvatar user={top3Gifter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-purple-500/30 shadow-lg ring-2 ring-purple-500/30" />
+                                        </button>
                                     </div>
                                     <span className="font-semibold text-xs sm:text-sm text-purple-200 mt-2 truncate max-w-full" title={top3Gifter.userName}>
                                         {top3Gifter.userName}
@@ -1313,7 +1357,23 @@ export default function GiftDistributionCard({
                                                     <span className="font-bold h-4 w-4 text-[12px] text-zinc-400">
                                                         {rankBadge}
                                                     </span>
-                                                    <UserAvatar user={gifter} sizeClass="w-8 h-8 text-xs" />
+                                                    {/* <UserAvatar user={gifter} sizeClass="w-8 h-8 text-xs" /> */}
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            if (gifter?.userAvatar) {
+                                                                setPreviewAvatar({
+                                                                    url: gifter.userAvatar,
+                                                                    name: gifter.giftName
+                                                                });
+                                                            }
+                                                        }}
+                                                        className={`shrink-0 ${gifter?.userAvatar ? 'cursor-pointer hover:scale-110 transition-transform' : 'cursor-default'}`}
+                                                        title={gifter?.userAvatar ? 'Lihat icon gifter' : undefined}
+                                                    >
+                                                        <UserAvatar user={gifter} sizeClass="w-9 h-9" />
+                                                    </button>
                                                     <div className="min-w-0 flex-1">
                                                         <p style={{ color: getUserNameColor(idx) }} className="text-xs font-semibold text-zinc-200 truncate" title={gifter.userName}>
                                                             {gifter.userName}
@@ -1402,7 +1462,18 @@ export default function GiftDistributionCard({
                                         <span className='h-4 w-4'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #2
                                     </div>
                                     <div className="mt-1">
-                                        <GiftItemsProfile user={top2Gift} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" />
+                                        <button type='button' onClick={() => {
+                                            if (top2Gift?.giftIconUrl) {
+                                                setPreviewAvatar({
+                                                    url: top2Gift.giftIconUrl,
+                                                    name: top2Gift.userName
+                                                })
+                                            }
+                                        }}
+                                            className={`rounded-full ${top2Gift?.giftIconUrl ? 'cursor-pointer hover:scale-105 transition-transform' : 'cursor-default'}`}
+                                            title={top2Gift?.giftIconUrl ? 'Lihat foto profil' : undefined}>
+                                            <GiftItemsProfile user={top2Gift} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" />
+                                        </button>
                                     </div>
                                     <span className="font-semibold text-xs sm:text-sm text-blue-200 mt-2 truncate max-w-full" title={top2Gift.giftName}>
                                         {top2Gift.giftName}
@@ -1419,13 +1490,24 @@ export default function GiftDistributionCard({
                             ) : <div />}
 
                             {/* Rank 1 (Gold - Taller) */}
-                            {top3Gift ? (
+                            {top1Gift ? (
                                 <div className="flex flex-col items-center text-center p-3.5 sm:p-4 rounded-xl bg-linear-to-b from-amber-500/15 border border-amber-500/40 shadow-amber-500/10 shadow-xl relative -translate-y-2 group hover:shadow-amber-500/15 duration-300">
                                     <div className="absolute -top-3.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-zinc-950 text-[11px] font-extrabold flex items-center gap-1">
                                         <span className='h-4 w-4'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #1
                                     </div>
                                     <div className="mt-1 relative">
-                                        <GiftItemsProfile user={top1Gift} sizeClass="w-16 h-16 text-base" />
+                                        <button type='button' onClick={() => {
+                                            if (top1Gift?.giftIconUrl) {
+                                                setPreviewAvatar({
+                                                    url: top1Gift.giftIconUrl,
+                                                    name: top1Gift.userName
+                                                })
+                                            }
+                                        }}
+                                            className={`rounded-full ${top1Gift?.giftIconUrl ? 'cursor-pointer hover:scale-105 transition-transform' : 'cursor-default'}`}
+                                            title={top1Gift?.giftIconUrl ? 'Lihat foto profil' : undefined}>
+                                            <GiftItemsProfile user={top1Gift} sizeClass="w-16 h-16 text-base" />
+                                        </button>
                                     </div>
                                     <span className="font-bold text-sm text-amber-200 mt-2 truncate max-w-full" title={top1Gift.giftName}>
                                         {top1Gift.giftName}
@@ -1448,7 +1530,18 @@ export default function GiftDistributionCard({
                                         <span className='h-4 w-4'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #3
                                     </div>
                                     <div className="mt-1">
-                                        <GiftItemsProfile user={top3Gift} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" />
+                                        <button type='button' onClick={() => {
+                                            if (top3Gift?.giftIconUrl) {
+                                                setPreviewAvatar({
+                                                    url: top3Gift.giftIconUrl,
+                                                    name: top3Gift.userName
+                                                })
+                                            }
+                                        }}
+                                            className={`rounded-full ${top3Gift?.giftIconUrl ? 'cursor-pointer hover:scale-105 transition-transform' : 'cursor-default'}`}
+                                            title={top3Gift?.giftIconUrl ? 'Lihat foto profil' : undefined}>
+                                            <GiftItemsProfile user={top3Gift} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" />
+                                        </button>
                                     </div>
                                     <span className="font-semibold text-xs sm:text-sm text-purple-200 mt-2 truncate max-w-full" title={top3Gift.giftName}>
                                         {top3Gift.giftName}
@@ -1498,11 +1591,22 @@ export default function GiftDistributionCard({
                                                         </div>
                                                         <div className='flex gap-2 items-center'>
                                                             {isValidImageUrl(gift.giftIconUrl) ? (
-                                                                <img
-                                                                    src={gift.giftIconUrl}
-                                                                    alt={gift.giftName}
-                                                                    className="w-9 h-9 scale-110"
-                                                                />
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={(e) => {
+                                                                        e.stopPropagation();
+                                                                        if (gift?.giftIconUrl) {
+                                                                            setPreviewAvatar({
+                                                                                url: gift.giftIconUrl,
+                                                                                name: gift.giftName
+                                                                            });
+                                                                        }
+                                                                    }}
+                                                                    className={`shrink-0 ${gift?.giftIconUrl ? 'cursor-pointer hover:scale-110 transition-transform' : 'cursor-default'}`}
+                                                                    title={gift?.giftIconUrl ? 'Lihat icon gift' : undefined}
+                                                                >
+                                                                    <GiftItemsProfile user={gift} sizeClass="w-9 h-9 scale-110" />
+                                                                </button>
                                                             ) : (
                                                                 <div className="text-sm w-9 h-9 flex justify-center items-center scale-130">🎁</div>
                                                             )}
@@ -1585,6 +1689,34 @@ export default function GiftDistributionCard({
                     </div>
                 </div>
             </div>
+            {previewAvatar && (
+                <div
+                    className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+                    onClick={() => setPreviewAvatar(null)}
+                >
+                    {/* Tombol Close */}
+                    <button
+                        type="button"
+                        onClick={() => setPreviewAvatar(null)}
+                        className="absolute top-4 right-4 w-10 h-10 rounded-full bg-zinc-900/80 border border-zinc-700 text-zinc-200 hover:bg-zinc-800 hover:text-white flex items-center justify-center text-xl cursor-pointer transition"
+                        title="Tutup"
+                    >
+                        <span className='-translate-y-0.5'>×</span>
+                    </button>
+
+                    {/* Foto Besar */}
+                    <div
+                        className="flex flex-col items-center gap-3 max-w-[90vw] max-h-[90vh]"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <img
+                            src={previewAvatar.url}
+                            alt={previewAvatar.name}
+                            className="max-w-[90vw] max-h-[80vh]"
+                        />
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
