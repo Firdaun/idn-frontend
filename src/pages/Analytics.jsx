@@ -10,8 +10,10 @@ import StreamStatsCard from '../components/Analytics_Page/StreamStatsCard';
 import GiftDistributionCard from '../components/Analytics_Page/GiftDistributionCard';
 import DateRangePickerModal from '../components/Analytics_Page/DateRangePickerModal';
 import { formatAxisTime } from '../../utils/analyticsHelpers';
+import ImagePreviewOverlay from '../components/Analytics_Page/ImagePreviewOverlay';
 
 export default function Analytics() {
+    const [previewImage, setPreviewImage] = useState(null);
     const [selectedStreamer, setSelectedStreamer] = useState(null);
     const [metricType, setMetricType] = useState(() => sessionStorage.getItem('analytics_metricType') || 'viewers');
     const [isSnapshotHighlight, setIsSnapshotHighlight] = useState(false);
@@ -33,7 +35,7 @@ export default function Analytics() {
                         endTime: parsed.endTime || null
                     };
                 }
-            } catch {console.warn('JANGAN UBAH2 SESSIONSTORAGE!!!')}
+            } catch { console.warn('JANGAN UBAH2 SESSIONSTORAGE!!!') }
         }
 
         const startDate = new Date();
@@ -616,6 +618,7 @@ export default function Analytics() {
                         {/* Kolom Kanan: Word Cloud (Topik Hangat) */}
                         <div className="w-full lg:flex-1 flex flex-col min-w-0">
                             <WordCloudCard
+                                onPreviewImage={setPreviewImage}
                                 topChatters={activeTopChatters}
                                 wordCloud={activeWordCloud}
                                 isLoading={isSessionTimeLoading}
@@ -627,6 +630,7 @@ export default function Analytics() {
 
                     {/* Distribusi Donasi & Pola Gift */}
                     <GiftDistributionCard
+                        onPreviewImage={setPreviewImage}
                         giftData={giftDistributionData}
                         isLoading={isGiftDistributionLoading || isSessionTimeLoading}
                         isLive={isCurrentSessionLive}
@@ -979,6 +983,10 @@ export default function Analytics() {
                 onApply={(result) => {
                     setDateRange(result);
                 }}
+            />
+            <ImagePreviewOverlay
+                preview={previewImage}
+                onClose={() => setPreviewImage(null)}
             />
         </div>
     );

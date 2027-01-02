@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import TagCanvas from '../../lib/tagcanvas.js';
 import { UserAvatar } from './UserAvatar.jsx';
 
-export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoading = false, streamerName = '', isLive = false }) {
+export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoading = false, streamerName = '', isLive = false, onPreviewImage }) {
     const [viewMode, setViewMode] = useState('cloud');
     const [searchQuery, setSearchQuery] = useState('');
     const [cloudShape, setCloudShape] = useState('sphere');
@@ -388,7 +388,7 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                         Topik yang paling sering dibicarakan <br /> penonton selama siaran berlangsung
                     </p>
                 </div>
-                
+
                 <div className='hidden lg:flex xl:hidden justify-between w-full items-end'>
                     <div>
                         <div className="flex items-center gap-2">
@@ -758,7 +758,18 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                         <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="192" r="40" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M128,152l82.72-37.6a9,9,0,0,0,5.28-8.2V57a9,9,0,0,0-9-9H49a9,9,0,0,0-9,9v49.2a9,9,0,0,0,5.28,8.2Z" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="168" y1="48" x2="168" y2="133.82" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><line x1="88" y1="48" x2="88" y2="133.82" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #2
                                     </div>
                                     <div className="mt-1">
-                                        <UserAvatar user={top2Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-blue-500/30 shadow-lg ring-2 ring-blue-500/30" />
+                                        <button type='button' onClick={() => {
+                                            if (top2Chatter?.userAvatar) {
+                                                onPreviewImage({
+                                                    url: top2Chatter.userAvatar,
+                                                    name: top2Chatter.userName
+                                                })
+                                            }
+                                        }}
+                                            className={`rounded-full ${top2Chatter?.userAvatar ? 'cursor-pointer hover:scale-105 transition-transform' : 'cursor-default'}`}
+                                            title={top2Chatter?.userAvatar ? 'Lihat foto profil' : undefined}>
+                                            <UserAvatar user={top2Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-blue-500/30 shadow-lg ring-2 ring-blue-500/30" />
+                                        </button>
                                     </div>
                                     <span className="font-semibold text-xs sm:text-sm text-blue-200 mt-2 truncate max-w-full" title={top2Chatter.userName}>
                                         {top2Chatter.userName}
@@ -770,20 +781,33 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                             ) : <div />}
 
                             {/* Rank 1 (Gold - Taller) */}
-                            <div className="flex flex-col items-center text-center p-3.5 sm:p-4 rounded-xl bg-linear-to-b from-amber-500/15 border border-amber-500/40 shadow-amber-500/10 shadow-xl relative -translate-y-2 group cursor-default hover:shadow-amber-500/15 duration-300">
-                                <div className="absolute -top-3.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-black text-[11px] font-extrabold flex items-center gap-1">
-                                    <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #1
+                            {top1Chatter ? (
+                                <div className="flex flex-col items-center text-center p-3.5 sm:p-4 rounded-xl bg-linear-to-b from-amber-500/15 border border-amber-500/40 shadow-amber-500/10 shadow-xl relative -translate-y-2 group cursor-default hover:shadow-amber-500/15 duration-300">
+                                    <div className="absolute -top-3.5 px-2.5 py-0.5 rounded-full bg-amber-500 text-black text-[11px] font-extrabold flex items-center gap-1">
+                                        <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="52" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="220" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="36" cy="80" r="20" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="120.02 70.35 88 144 48.61 95.52" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="207.39 95.52 168 144 135.98 70.35" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><path d="M39.29,99.73l15.6,93.59A8,8,0,0,0,62.78,200H193.22a8,8,0,0,0,7.89-6.68l15.6-93.59" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #1
+                                    </div>
+                                    <div className="mt-1 relative">
+                                        <button type='button' onClick={() => {
+                                            if (top1Chatter?.userAvatar) {
+                                                onPreviewImage({
+                                                    url: top1Chatter.userAvatar,
+                                                    name: top1Chatter.userName
+                                                })
+                                            }
+                                        }}
+                                            className={`rounded-full ${top1Chatter?.userAvatar ? 'cursor-pointer hover:scale-105 transition-transform' : 'cursor-default'}`}
+                                            title={top1Chatter?.userAvatar ? 'Lihat foto profil' : undefined}>
+                                            <UserAvatar user={top1Chatter} sizeClass="w-14 h-14 sm:w-16 sm:h-16 text-base" borderClass="shadow-amber-500/30 shadow-lg ring-2 ring-amber-500/30" />
+                                        </button>
+                                    </div>
+                                    <span className="font-bold text-xs sm:text-sm text-amber-200 mt-2 truncate max-w-full" title={top1Chatter.userName}>
+                                        {top1Chatter.userName}
+                                    </span>
+                                    <span className="text-xs sm:text-sm text-amber-500 font-extrabold mt-0.5">
+                                        {Number(top1Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-amber-500">pesan</span>
+                                    </span>
                                 </div>
-                                <div className="mt-1 relative">
-                                    <UserAvatar user={top1Chatter} sizeClass="w-14 h-14 sm:w-16 sm:h-16 text-base" borderClass="shadow-amber-500/30 shadow-lg ring-2 ring-amber-500/30" />
-                                </div>
-                                <span className="font-bold text-xs sm:text-sm text-amber-200 mt-2 truncate max-w-full" title={top1Chatter.userName}>
-                                    {top1Chatter.userName}
-                                </span>
-                                <span className="text-xs sm:text-sm text-amber-500 font-extrabold mt-0.5">
-                                    {Number(top1Chatter.count).toLocaleString('id-ID')} <span className="text-[11px] font-normal text-amber-500">pesan</span>
-                                </span>
-                            </div>
+                            ) : <div />}
 
                             {/* Rank 3 (Bronze) */}
                             {top3Chatter ? (
@@ -792,7 +816,18 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                         <span className='h-3.5 w-3.5'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="none" /><circle cx="128" cy="96" r="80" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><circle cx="128" cy="96" r="48" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /><polyline points="176 160 176 240 127.99 216 80 240 80 160.01" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="16" /></svg></span> #3
                                     </div>
                                     <div className="mt-1">
-                                        <UserAvatar user={top3Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-purple-500/30 shadow-lg ring-2 ring-purple-500/30" />
+                                        <button type='button' onClick={() => {
+                                            if (top3Chatter?.userAvatar) {
+                                                onPreviewImage({
+                                                    url: top3Chatter.userAvatar,
+                                                    name: top3Chatter.userName
+                                                })
+                                            }
+                                        }}
+                                            className={`rounded-full ${top3Chatter?.userAvatar ? 'cursor-pointer hover:scale-105 transition-transform' : 'cursor-default'}`}
+                                            title={top3Chatter?.userAvatar ? 'Lihat foto profil' : undefined}>
+                                            <UserAvatar user={top3Chatter} sizeClass="w-12 h-12 sm:w-14 sm:h-14 text-sm" borderClass="shadow-purple-500/30 shadow-lg ring-2 ring-purple-500/30" />
+                                        </button>
                                     </div>
                                     <span className="font-semibold text-xs sm:text-sm text-purple-200 mt-2 truncate max-w-full" title={top3Chatter.userName}>
                                         {top3Chatter.userName}
@@ -847,7 +882,7 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
 
                                             return (
                                                 <tr
-                                                    key={chatter.userUuid || chatter.userName || idx}
+                                                    key={chatter.userUuid}
                                                     className="hover:bg-zinc-800/40 transition group"
                                                 >
                                                     {/* Rank */}
@@ -856,16 +891,26 @@ export default function WordCloudCard({ topChatters = [], wordCloud = [], isLoad
                                                     {/* User Info */}
                                                     <td className="py-2 px-1.75">
                                                         <div className="flex items-center gap-2 min-w-0">
-                                                            <UserAvatar user={chatter} sizeClass="w-7 h-7 text-[11px]" />
+                                                            <button
+                                                                type="button"
+                                                                onClick={(e) => {
+                                                                    e.stopPropagation();
+                                                                    if (chatter?.userAvatar) {
+                                                                        onPreviewImage({
+                                                                            url: chatter.userAvatar,
+                                                                            name: chatter.giftName
+                                                                        });
+                                                                    }
+                                                                }}
+                                                                className={`shrink-0 ${chatter?.userAvatar ? 'cursor-pointer hover:scale-110 transition-transform' : 'cursor-default'}`}
+                                                                title={chatter?.userAvatar ? 'Lihat icon chatter' : undefined}
+                                                            >
+                                                                <UserAvatar user={chatter} sizeClass="w-7 h-7 text-[11px]" />
+                                                            </button>
                                                             <div className="min-w-0">
                                                                 <p style={{ color: getUserNameColor(originalIndex) }} className="text-xs sm:text-sm font-semibold truncate max-w-40 sm:max-w-xs" title={chatter.userName}>
                                                                     {chatter.userName}
                                                                 </p>
-                                                                {chatter.userUuid && (
-                                                                    <p className="text-[11px] text-zinc-500 truncate font-mono">
-                                                                        {chatter.userUuid.slice(0, 8)}...
-                                                                    </p>
-                                                                )}
                                                             </div>
                                                         </div>
                                                     </td>

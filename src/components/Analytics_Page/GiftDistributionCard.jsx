@@ -1,5 +1,5 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
-import { ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid, Tooltip, Brush, Cell, LabelList, Rectangle } from 'recharts';
+import { ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis, Tooltip, Brush, LabelList, Rectangle } from 'recharts';
 import { UserAvatar, GiftItemsProfile } from './UserAvatar';
 import { formatAxisTime, formatAxisTimeSecond } from '../../../utils/analyticsHelpers';
 
@@ -160,9 +160,9 @@ export default function GiftDistributionCard({
     giftData,
     isLoading = false,
     isLive = false,
-    streamerName = ''
+    streamerName = '',
+    onPreviewImage
 }) {
-    const [previewAvatar, setPreviewAvatar] = useState(null);
     const [selectedSnapshot, setSelectedSnapshot] = useState(null)
     const [expandedGifts, setExpandedGift] = useState(new Set());
 
@@ -221,15 +221,6 @@ export default function GiftDistributionCard({
 
         return () => observer.disconnect();
     }, [isLoading, isLive]);
-
-    useEffect(() => {
-        if (!previewAvatar) return;
-        const onKeyDown = (e) => {
-            if (e.key === 'Escape') setPreviewAvatar(null);
-        };
-        window.addEventListener('keydown', onKeyDown);
-        return () => window.removeEventListener('keydown', onKeyDown);
-    }, [previewAvatar]);
 
     const topDonor = useScrollThumbs();
     const topGift = useScrollThumbs();
@@ -589,6 +580,7 @@ export default function GiftDistributionCard({
     const {
         totalGold = 0,
         totalIdr = 0,
+        totalGiftItems = 0,
         totalGiftCount = 0,
         averageGoldPerMinute = 0,
         pattern = '',
@@ -679,12 +671,12 @@ export default function GiftDistributionCard({
                     <span className="text-[11px] sm:text-xs text-zinc-400 font-medium">Total Gift Dikirim</span>
                     <div className="flex items-baseline gap-1.5">
                         <span className="text-xl sm:text-2xl font-bold text-purple-400">
-                            {formatNumber(totalGiftCount)}
+                            {formatNumber(totalGiftItems)}
                         </span>
                         <span className="text-xs text-purple-400/80 font-medium">Item</span>
                     </div>
                     <span className="text-[11px] text-zinc-500 block">
-                        Total {giftData.durationMinutes || 0} menit siaran
+                        Total {totalGiftCount}x gift terkirim
                     </span>
                 </div>
             </div>
@@ -1227,7 +1219,7 @@ export default function GiftDistributionCard({
                                     <div className="mt-1">
                                         <button type='button' onClick={() => {
                                             if (top2Gifter?.userAvatar) {
-                                                setPreviewAvatar({
+                                                onPreviewImage({
                                                     url: top2Gifter.userAvatar,
                                                     name: top2Gifter.userName
                                                 })
@@ -1262,7 +1254,7 @@ export default function GiftDistributionCard({
                                     <div className="mt-1 relative">
                                         <button type='button' onClick={() => {
                                             if (top1Gifter?.userAvatar) {
-                                                setPreviewAvatar({
+                                                onPreviewImage({
                                                     url: top1Gifter.userAvatar,
                                                     name: top1Gifter.userName
                                                 })
@@ -1297,7 +1289,7 @@ export default function GiftDistributionCard({
                                     <div className="mt-1">
                                         <button type='button' onClick={() => {
                                             if (top3Gifter?.userAvatar) {
-                                                setPreviewAvatar({
+                                                onPreviewImage({
                                                     url: top3Gifter.userAvatar,
                                                     name: top3Gifter.userName
                                                 })
@@ -1357,13 +1349,12 @@ export default function GiftDistributionCard({
                                                     <span className="font-bold h-4 w-4 text-[12px] text-zinc-400">
                                                         {rankBadge}
                                                     </span>
-                                                    {/* <UserAvatar user={gifter} sizeClass="w-8 h-8 text-xs" /> */}
                                                     <button
                                                         type="button"
                                                         onClick={(e) => {
                                                             e.stopPropagation();
                                                             if (gifter?.userAvatar) {
-                                                                setPreviewAvatar({
+                                                                onPreviewImage({
                                                                     url: gifter.userAvatar,
                                                                     name: gifter.giftName
                                                                 });
@@ -1464,7 +1455,7 @@ export default function GiftDistributionCard({
                                     <div className="mt-1">
                                         <button type='button' onClick={() => {
                                             if (top2Gift?.giftIconUrl) {
-                                                setPreviewAvatar({
+                                                onPreviewImage({
                                                     url: top2Gift.giftIconUrl,
                                                     name: top2Gift.userName
                                                 })
@@ -1498,7 +1489,7 @@ export default function GiftDistributionCard({
                                     <div className="mt-1 relative">
                                         <button type='button' onClick={() => {
                                             if (top1Gift?.giftIconUrl) {
-                                                setPreviewAvatar({
+                                                onPreviewImage({
                                                     url: top1Gift.giftIconUrl,
                                                     name: top1Gift.userName
                                                 })
@@ -1532,7 +1523,7 @@ export default function GiftDistributionCard({
                                     <div className="mt-1">
                                         <button type='button' onClick={() => {
                                             if (top3Gift?.giftIconUrl) {
-                                                setPreviewAvatar({
+                                                onPreviewImage({
                                                     url: top3Gift.giftIconUrl,
                                                     name: top3Gift.userName
                                                 })
@@ -1596,7 +1587,7 @@ export default function GiftDistributionCard({
                                                                     onClick={(e) => {
                                                                         e.stopPropagation();
                                                                         if (gift?.giftIconUrl) {
-                                                                            setPreviewAvatar({
+                                                                            onPreviewImage({
                                                                                 url: gift.giftIconUrl,
                                                                                 name: gift.giftName
                                                                             });
@@ -1689,34 +1680,6 @@ export default function GiftDistributionCard({
                     </div>
                 </div>
             </div>
-            {previewAvatar && (
-                <div
-                    className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
-                    onClick={() => setPreviewAvatar(null)}
-                >
-                    {/* Tombol Close */}
-                    <button
-                        type="button"
-                        onClick={() => setPreviewAvatar(null)}
-                        className="absolute top-4 right-4 w-10 h-10 rounded-full bg-zinc-900/80 border border-zinc-700 text-zinc-200 hover:bg-zinc-800 hover:text-white flex items-center justify-center text-xl cursor-pointer transition"
-                        title="Tutup"
-                    >
-                        <span className='-translate-y-0.5'>×</span>
-                    </button>
-
-                    {/* Foto Besar */}
-                    <div
-                        className="flex flex-col items-center gap-3 max-w-[90vw] max-h-[90vh]"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        <img
-                            src={previewAvatar.url}
-                            alt={previewAvatar.name}
-                            className="max-w-[90vw] max-h-[80vh]"
-                        />
-                    </div>
-                </div>
-            )}
         </div>
     );
 }
